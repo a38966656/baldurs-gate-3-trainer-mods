@@ -1,0 +1,29 @@
+{
+  "id": "baldurs-gate-3.studio",
+  "game": "Baldur's Gate 3",
+  "steamAppId": 1086940,
+  "testedVersion": "Patch 8 Hotfix 3 (v4.1.1.6848561)",
+  "renderers": [
+    "DirectX 11",
+    "Vulkan"
+  ],
+  "searchablePanels": {
+    "itemSpawner": 824,
+    "featsAndPassives": 1552,
+    "characterEffectsAndSpells": 767,
+    "classAndSubclassResources": 53,
+    "shapeshiftForms": 29
+  },
+  "categories": [
+    "Rewards (Gold, XP, Inspiration, Tadpoles, Bonus Combat XP)",
+    "Party (Restore Party, Reset Cooldowns, Action Points, Respec, Party Size 1-50, Rescue Save State, Long/Short Rest, Magic Mirror, Clear Crimes, Force Stop Stuck Dialogue, Party-Only Invulnerability & Unlimited Movement)",
+    "Character Attributes (STR/DEX/CON/INT/WIS/CHA 1-30 per target)",
+    "Smart Dice (Active Roll Override, No Nat 1s, Dialogue & Skill Nat 20, Guaranteed Saves, Guaranteed Crits, Custom Roll Floor)",
+    "Movement & Carrying (Jump 1x-1000x, No Fall Damage, Extra Movement, 1000x Carry Weight, 29 Shapeshift Forms)",
+    "World (Game Speed Multiplier, Fog of War)",
+    "Romance & Companions (Approval Modifier, Romance & Dating Flags Editor)",
+    "Patch 8 & Honour Mode Panels (53 Class Resources, 1,552 Feats & Passives, 767 Effects & Spells, 824 Item Spawner + Custom UUID)"
+  ],
+  "installUrl": "https://www.hexinton.com",
+  "discordUrl": "https://discord.gg/fpJQhEbtHB"
+}
