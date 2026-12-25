@@ -1,0 +1,301 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Advanced Console &amp; Save Rescue</title>
+<style>
+  textarea.hm-input { min-height: 76px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  .rescue-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; }
+  .rescue-meta { display: flex; align-items: center; gap: 8px; }
+</style>
+</head><body class="hm-surface">
+<main class="hm-stack">
+  <section class="hm-card hm-stack-sm">
+    <strong id="t-exec-title">Freeform Command Runner</strong>
+    <div class="hm-field-grid">
+      <label class="hm-field"><span id="t-kind">Command Type</span>
+        <select id="kind" class="hm-select"></select>
+      </label>
+      <label class="hm-field"><span id="t-target">Target</span>
+        <select id="target" class="hm-select"></select>
+      </label>
+    </div>
+    <label class="hm-field"><span id="t-values">Entry IDs, Boost Expressions, or UUIDs (one per line)</span>
+      <textarea id="values" class="hm-input" autocomplete="off" spellcheck="false" placeholder="Zone_Mag_WeaponAction_GiantBlade"></textarea>
+    </label>
+    <div class="hm-cluster">
+      <button id="btn-apply" class="hm-button hm-button-primary" type="button" disabled>Apply</button>
+      <button id="btn-remove" class="hm-button hm-button-secondary" type="button" disabled>Remove</button>
+    </div>
+    <div class="hm-meta" id="t-presets">Quick Presets</div>
+    <div class="hm-cluster" id="presets"></div>
+  </section>
+
+  <section class="hm-card hm-stack-sm">
+    <div class="rescue-row">
+      <strong id="t-rescue-title">Honour Mode &amp; Story Save Rescue</strong>
+      <button id="btn-refresh" class="hm-button hm-button-secondary hm-button-sm" type="button" disabled>Inspect Save State</button>
+    </div>
+    <div class="rescue-row">
+      <div class="rescue-meta">
+        <span id="t-jaheira">Jaheira</span>
+        <span id="badge-jaheira" class="hm-badge">Not Inspected</span>
+      </div>
+      <div class="hm-cluster">
+        <button id="btn-jah-recruit" class="hm-button hm-button-primary hm-button-sm" type="button" disabled>Force Recruit Jaheira</button>
+        <button id="btn-jah-dismiss" class="hm-button hm-button-ghost hm-button-sm" type="button" disabled>Dismiss / Hide Jaheira</button>
+      </div>
+    </div>
+    <div class="rescue-row">
+      <div class="rescue-meta">
+        <span id="t-sh-wolf">Shadowheart: Wolf Dream Points</span>
+        <span id="badge-sh-wolf" class="hm-badge">Not Inspected</span>
+      </div>
+      <div class="hm-cluster">
+        <button id="btn-wolf-on" class="hm-button hm-button-secondary hm-button-sm" type="button" disabled>Set</button>
+        <button id="btn-wolf-off" class="hm-button hm-button-ghost hm-button-sm" type="button" disabled>Clear</button>
+      </div>
+    </div>
+    <div class="rescue-row">
+      <div class="rescue-meta">
+        <span id="t-sh-night">Shadowheart: Nightsong Points</span>
+        <span id="badge-sh-night" class="hm-badge">Not Inspected</span>
+      </div>
+      <div class="hm-cluster">
+        <button id="btn-night-on" class="hm-button hm-button-secondary hm-button-sm" type="button" disabled>Set</button>
+        <button id="btn-night-off" class="hm-button hm-button-ghost hm-button-sm" type="button" disabled>Clear</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="hm-card hm-stack-sm">
+    <strong id="t-goal-title">Background Inspiration Goal</strong>
+    <div class="hm-field-grid">
+      <label class="hm-field"><span id="t-goal-uuid">Goal UUID</span>
+        <input id="goal-uuid" class="hm-input" type="text" autocomplete="off" placeholder="174fb83b-d81d-46c5-847d-637009d89aa5">
+      </label>
+      <label class="hm-field"><span id="t-bg-uuid">Background UUID</span>
+        <input id="bg-uuid" class="hm-input" type="text" autocomplete="off" placeholder="9c38904c-4aed-4d22-9038-fc7d103aaed5">
+      </label>
+    </div>
+    <div class="hm-cluster">
+      <button id="btn-fill-folk" class="hm-button hm-button-ghost hm-button-sm" type="button">Fill Folk Hero Example</button>
+      <button id="btn-trigger-goal" class="hm-button hm-button-primary hm-button-sm" type="button" disabled>Trigger Goal</button>
+    </div>
+  </section>
+
+  <div id="status" class="hm-description" role="status" aria-live="polite"></div>
+</main>
+<script type="module">
+import { connectLocalized, el, node, fmt, failureText } from "./common.js";
+
+const TARGETS = ["player", "party", "shadowheart", "astarion", "gale", "karlach", "laezel", "wyll", "halsin", "minthara", "minsc", "jaheira"];
+const KINDS = ["spell", "boost", "status", "weaponStatus", "passive", "flag", "tag"];
+const GUID_RX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const PRESETS = [
+  { key: "preset_onslaught", kind: "spell", value: "Zone_Mag_WeaponAction_GiantBlade" },
+  { key: "preset_bond", kind: "weaponStatus", value: "MAG_WEAPON_BOND" },
+  { key: "preset_aura", kind: "weaponStatus", value: "AI_HELPER_RAGE" },
+  { key: "preset_banter", kind: "boost", value: "VoicebarkBlock()" },
+  { key: "preset_dual", kind: "boost", value: "DualWielding(true)" },
+  { key: "preset_shar", kind: "status", value: "SCL_PLAQUES_CHA_PASS\nSCL_PLAQUES_INT_PASS\nSCL_PLAQUES_WIS_PASS" },
+];
+
+let busy = false, customStatus = "", rescue = null;
+const conn = connectLocalized(() => render(), () => { rebuildSelects(); render(); });
+function t(k, fb) { return (conn.text && conn.text[k]) || fb || k; }
+
+function rebuildSelects() {
+  const curKind = el("kind").value || "spell";
+  el("kind").replaceChildren();
+  for (const k of KINDS) {
+    const o = node("option", "", t("kind_" + k, k));
+    o.value = k;
+    el("kind").append(o);
+  }
+  el("kind").value = KINDS.includes(curKind) ? curKind : "spell";
+
+  const curTarget = el("target").value || "player";
+  el("target").replaceChildren();
+  for (const key of TARGETS) {
+    const o = node("option", "", t("tgt_" + key, key));
+    o.value = key;
+    el("target").append(o);
+  }
+  el("target").value = TARGETS.includes(curTarget) ? curTarget : "player";
+
+  el("presets").replaceChildren(...PRESETS.map(p => {
+    const btn = node("button", "hm-button hm-button-ghost hm-button-sm", t(p.key, p.key));
+    btn.type = "button";
+    btn.addEventListener("click", () => {
+      el("kind").value = p.kind;
+      el("values").value = p.value;
+      render();
+    });
+    return btn;
+  }));
+}
+
+function parseEntries() {
+  const kind = el("kind").value || "spell";
+  const raw = el("values").value || "";
+  const parts = kind === "boost"
+    ? raw.split(/\r?\n/)
+    : raw.split(/[\r\n,]+/);
+  return parts.map(s => s.trim()).filter(Boolean).slice(0, 32);
+}
+
+function render() {
+  el("t-exec-title").textContent = t("execTitle", "Freeform Command Runner");
+  el("t-kind").textContent = t("kindLabel", "Command Type");
+  el("t-target").textContent = t("targetLabel", "Target");
+  el("t-values").textContent = t("valuesLabel", "Entry IDs, Boost Expressions, or UUIDs (one per line)");
+  el("btn-apply").textContent = t("btnApply", "Apply");
+  el("btn-remove").textContent = t("btnRemove", "Remove");
+  el("t-presets").textContent = t("presetsLabel", "Quick Presets");
+
+  el("t-rescue-title").textContent = t("rescueTitle", "Honour Mode & Story Save Rescue");
+  el("btn-refresh").textContent = t("btnRefresh", "Inspect Save State");
+  el("t-jaheira").textContent = t("jaheiraLabel", "Jaheira");
+  el("btn-jah-recruit").textContent = t("btnJaheiraRecruit", "Force Recruit Jaheira");
+  el("btn-jah-dismiss").textContent = t("btnJaheiraDismiss", "Dismiss / Hide Jaheira");
+  el("t-sh-wolf").textContent = t("shWolfLabel", "Shadowheart: Wolf Dream Points");
+  el("t-sh-night").textContent = t("shNightLabel", "Shadowheart: Nightsong Points");
+  el("btn-wolf-on").textContent = t("btnSet", "Set");
+  el("btn-wolf-off").textContent = t("btnClear", "Clear");
+  el("btn-night-on").textContent = t("btnSet", "Set");
+  el("btn-night-off").textContent = t("btnClear", "Clear");
+
+  el("t-goal-title").textContent = t("goalTitle", "Background Inspiration Goal");
+  el("t-goal-uuid").textContent = t("goalUuidLabel", "Goal UUID");
+  el("t-bg-uuid").textContent = t("bgUuidLabel", "Background UUID");
+  el("btn-fill-folk").textContent = t("btnFillFolk", "Fill Folk Hero Example");
+  el("btn-trigger-goal").textContent = t("btnTriggerGoal", "Trigger Goal");
+
+  if (!rescue || !rescue.available) {
+    el("badge-jaheira").textContent = t("jaheiraUnknown", "Not Inspected");
+    el("badge-sh-wolf").textContent = t("jaheiraUnknown", "Not Inspected");
+    el("badge-sh-night").textContent = t("jaheiraUnknown", "Not Inspected");
+  } else {
+    el("badge-jaheira").textContent = rescue.jaheiraDead ? t("jaheiraDead", "Dead") : t("jaheiraAlive", "Alive");
+    el("badge-sh-wolf").textContent = rescue.shadowheartWolfDream ? t("flagSet", "Active") : t("flagUnset", "Not Set");
+    el("badge-sh-night").textContent = rescue.shadowheartNightsong ? t("flagSet", "Active") : t("flagUnset", "Not Set");
+  }
+
+  if (!customStatus) el("status").textContent = t("statusWaiting", "Waiting for game...");
+
+  const active = conn.state === "active" && !busy;
+  const entries = parseEntries();
+  el("btn-apply").disabled = !active || entries.length === 0;
+  el("btn-remove").disabled = !active || entries.length === 0;
+
+  for (const id of ["btn-refresh", "btn-jah-recruit", "btn-jah-dismiss", "btn-wolf-on", "btn-wolf-off", "btn-night-on", "btn-night-off"]) {
+    el(id).disabled = !active;
+  }
+
+  const goalOk = GUID_RX.test(el("goal-uuid").value.trim()) && GUID_RX.test(el("bg-uuid").value.trim());
+  el("btn-trigger-goal").disabled = !active || !goalOk;
+}
+
+async function refreshRescue() {
+  if (busy) return;
+  busy = true; render();
+  try {
+    const res = await conn.sdk.queries.execute("console.inspectRescue", {});
+    rescue = res || { available: false };
+    customStatus = rescue.available ? t("statusInspected", "Loaded live rescue state.") : t("statusNoSave", "Load a saved game first.");
+    el("status").textContent = customStatus;
+  } catch (e) {
+    customStatus = failureText(conn.text, t("btnRefresh", "Inspect"), e);
+    el("status").textContent = customStatus;
+  } finally { busy = false; render(); }
+}
+
+for (const [btnId, mode, msgKey] of [["btn-apply", "apply", "msgApplied"], ["btn-remove", "remove", "msgRemoved"]]) {
+  el(btnId).addEventListener("click", async () => {
+    const entries = parseEntries();
+    if (!entries.length || busy) return;
+    busy = true; render();
+    try {
+      await conn.sdk.commands.execute("console.exec", {
+        kind: el("kind").value || "spell",
+        mode,
+        values: entries,
+        target: el("target").value || "player",
+      });
+      customStatus = fmt(t(msgKey, "Done: {count}"), { count: entries.length });
+      el("status").textContent = customStatus;
+    } catch (e) {
+      customStatus = failureText(conn.text, t(mode === "apply" ? "btnApply" : "btnRemove"), e);
+      el("status").textContent = customStatus;
+    } finally { busy = false; render(); }
+  });
+}
+
+el("btn-refresh").addEventListener("click", refreshRescue);
+
+for (const [btnId, action, msgKey] of [
+  ["btn-jah-recruit", "recruit", "msgJaheiraRecruit"],
+  ["btn-jah-dismiss", "dismiss", "msgJaheiraDismiss"],
+]) {
+  el(btnId).addEventListener("click", async () => {
+    if (busy) return;
+    busy = true; render();
+    try {
+      await conn.sdk.commands.execute("console.rescueJaheira", { action });
+      customStatus = t(msgKey, "Updated Jaheira.");
+      el("status").textContent = customStatus;
+    } catch (e) {
+      customStatus = failureText(conn.text, t(btnId === "btn-jah-recruit" ? "btnJaheiraRecruit" : "btnJaheiraDismiss"), e);
+      el("status").textContent = customStatus;
+    } finally { busy = false; render(); }
+  });
+}
+
+for (const [btnId, flag, enabled] of [
+  ["btn-wolf-on", "wolf_dream", true],
+  ["btn-wolf-off", "wolf_dream", false],
+  ["btn-night-on", "nightsong", true],
+  ["btn-night-off", "nightsong", false],
+]) {
+  el(btnId).addEventListener("click", async () => {
+    if (busy) return;
+    busy = true; render();
+    try {
+      await conn.sdk.commands.execute("console.shadowheartFlag", { flag, enabled });
+      customStatus = t("msgShFlag", "Updated Shadowheart flag.");
+      el("status").textContent = customStatus;
+    } catch (e) {
+      customStatus = failureText(conn.text, t(enabled ? "btnSet" : "btnClear"), e);
+      el("status").textContent = customStatus;
+    } finally { busy = false; render(); }
+  });
+}
+
+el("btn-fill-folk").addEventListener("click", () => {
+  el("goal-uuid").value = "174fb83b-d81d-46c5-847d-637009d89aa5";
+  el("bg-uuid").value = "9c38904c-4aed-4d22-9038-fc7d103aaed5";
+  render();
+});
+
+el("btn-trigger-goal").addEventListener("click", async () => {
+  if (busy) return;
+  busy = true; render();
+  try {
+    await conn.sdk.commands.execute("console.backgroundGoal", {
+      goal: el("goal-uuid").value.trim(),
+      background: el("bg-uuid").value.trim(),
+      target: el("target").value || "player",
+    });
+    customStatus = t("msgGoal", "Triggered background goal.");
+    el("status").textContent = customStatus;
+  } catch (e) {
+    customStatus = failureText(conn.text, t("btnTriggerGoal", "Trigger"), e);
+    el("status").textContent = customStatus;
+  } finally { busy = false; render(); }
+});
+
+for (const id of ["kind", "target"]) el(id).addEventListener("change", render);
+for (const id of ["values", "goal-uuid", "bg-uuid"]) el(id).addEventListener("input", render);
+
+rebuildSelects();
+render();
+</script>
+</body></html>

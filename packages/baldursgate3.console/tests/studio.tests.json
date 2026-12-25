@@ -1,0 +1,1354 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "bridge-capture-and-quick-actions",
+      "kind": "integration",
+      "runtime": "lua",
+      "timeoutMs": 60000,
+      "fixture": {
+        "modules": [
+          {
+            "name": "bg3.exe",
+            "size": 262144
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "setup"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/extra-movement",
+          "value": 0
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "hooked"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "game_lookup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/add-gold",
+          "value": 250
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "gold"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/add-experience",
+          "value": 1500
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "experience"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/restore-party"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "restore_party"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/restore-action-points"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "restore_ap"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/party-limit",
+          "value": 20
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "party_limit"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "baldursgate3.console/fog-of-war",
+          "enabled": true
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "fog"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/transform",
+          "value": "Mind Flayer"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "transform"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/transform",
+          "value": "Normal"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "transform_removed"
+        },
+        {
+          "kind": "cleanup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "restored"
+        }
+      ]
+    },
+    {
+      "id": "movement-and-party-rescue",
+      "kind": "integration",
+      "runtime": "lua",
+      "timeoutMs": 60000,
+      "fixture": {
+        "modules": [
+          {
+            "name": "bg3.exe",
+            "size": 262144
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "setup"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/extra-movement",
+          "value": 0
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "hooked"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "game_lookup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "baldursgate3.console/no-fall-damage",
+          "enabled": true
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "fall_on"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "baldursgate3.console/no-fall-damage",
+          "enabled": false
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "fall_off"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/jump-distance",
+          "value": "20x"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "jump_twenty"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/jump-distance",
+          "value": "5x"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "jump_swap"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/rescue-party"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "rescue_party"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/long-rest"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "long_rest"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/short-rest"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "short_rest"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/magic-mirror"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "magic_mirror"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/hirelings"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "hirelings"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/clear-crimes"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "clear_crimes"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/stop-dialog"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "stop_dialog"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "baldursgate3.console/party-invuln",
+          "enabled": true
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "party_invuln_on"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "baldursgate3.console/party-invuln",
+          "enabled": false
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "party_invuln_off"
+        },
+        {
+          "kind": "cleanup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "restored"
+        }
+      ]
+    },
+    {
+      "id": "smart-dice-controls",
+      "kind": "integration",
+      "runtime": "lua",
+      "timeoutMs": 60000,
+      "fixture": {
+        "modules": [
+          {
+            "name": "bg3.exe",
+            "size": 262144
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "setup"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/extra-movement",
+          "value": 0
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "hooked"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "game_lookup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "baldursgate3.console/anti-crit-fail",
+          "enabled": true
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "anti_crit_fail_on"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "baldursgate3.console/dialogue-nat20",
+          "enabled": true
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "dialogue_nat20_on"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "baldursgate3.console/guaranteed-crits",
+          "enabled": true
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "guaranteed_crits_on"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/custom-dice-floor",
+          "value": 15
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "custom_dice_15"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/custom-dice-floor",
+          "value": 0
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "custom_dice_off"
+        },
+        {
+          "kind": "cleanup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "restored"
+        }
+      ]
+    },
+    {
+      "id": "custom-surfaces-and-romance",
+      "kind": "integration",
+      "runtime": "lua",
+      "timeoutMs": 60000,
+      "fixture": {
+        "modules": [
+          {
+            "name": "bg3.exe",
+            "size": 262144
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "setup"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/extra-movement",
+          "value": 0
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "hooked"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "game_lookup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/effects",
+          "commandAlias": "effect.set",
+          "arguments": {
+            "id": "e41",
+            "enabled": true
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "passive_effect"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/effects",
+          "commandAlias": "effect.set",
+          "arguments": {
+            "id": "e41",
+            "enabled": false
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "passive_effect_off"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/effects",
+          "commandAlias": "effect.set",
+          "arguments": {
+            "id": "e91",
+            "enabled": true
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "status_effect"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/effects",
+          "commandAlias": "effect.set",
+          "arguments": {
+            "id": "e104",
+            "enabled": true
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "weapon_effect"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/resources",
+          "commandAlias": "resource.add",
+          "arguments": {
+            "id": "r31",
+            "amount": 3
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "resource_add_patch8"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/resources",
+          "commandAlias": "resource.unlimited",
+          "arguments": {
+            "id": "r18",
+            "enabled": true
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "resource_unlimited_rage"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/resources",
+          "commandAlias": "resource.unlimited",
+          "arguments": {
+            "id": "r18",
+            "enabled": false
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "resource_normal_rage"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/passives",
+          "commandAlias": "passive.add",
+          "arguments": {
+            "names": [
+              "Alert",
+              "Tough"
+            ]
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "passive_add"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/passives",
+          "commandAlias": "passive.remove",
+          "arguments": {
+            "names": [
+              "Tough"
+            ]
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "passive_remove"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/items",
+          "commandAlias": "item.add",
+          "arguments": {
+            "templates": [
+              "ab150a98-0a8e-4ee2-9dca-580d77f99be3"
+            ],
+            "quantity": 3
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "item_add"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/items",
+          "commandAlias": "item.add",
+          "arguments": {
+            "treasure": "TEST_Potions"
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "treasure"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/romance",
+          "commandAlias": "romance.dating",
+          "arguments": {
+            "companion": "shadowheart",
+            "enabled": true
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "romance_dating"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/romance",
+          "commandAlias": "romance.partnered",
+          "arguments": {
+            "companion": "shadowheart",
+            "enabled": true,
+            "cleanSwitch": true
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "romance_partnered"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/romance",
+          "commandAlias": "romance.halsinSecondary",
+          "arguments": {
+            "enabled": true
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "romance_halsin_sec"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/romance",
+          "commandAlias": "romance.kiss",
+          "arguments": {
+            "version": "C"
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "romance_kiss_c"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/romance",
+          "commandAlias": "romance.approval",
+          "arguments": {
+            "companion": "shadowheart",
+            "delta": 50
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "romance_approval"
+        },
+        {
+          "kind": "cleanup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "restored"
+        }
+      ]
+    },
+    {
+      "id": "native-hooks-and-attributes",
+      "kind": "integration",
+      "runtime": "lua",
+      "timeoutMs": 60000,
+      "fixture": {
+        "modules": [
+          {
+            "name": "bg3_dx11.exe",
+            "size": 262144
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "setup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "setup_native"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/extra-movement",
+          "value": 0
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "hooked"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "game_lookup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/game-speed",
+          "value": "3x"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "speed_hooked"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/game-speed",
+          "value": "1x"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "speed_restored"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/dice-roll-override",
+          "value": "Always 30"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "dice_hooked"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/dice-roll-override",
+          "value": "Off"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "dice_restored"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/approval-modifier",
+          "value": "Super Approval Bonus (+100)"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "appr_hooked"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/approval-modifier",
+          "value": "Off"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "appr_restored"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/bonus-combat-xp",
+          "value": 500
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "xp_hooked"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/bonus-combat-xp",
+          "value": 0
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "xp_restored"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/attr-target",
+          "value": "Shadowheart"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/set-strength",
+          "value": 24
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "attr_shadowheart_str"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/set-strength",
+          "value": 0
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "attr_shadowheart_reset"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/romance",
+          "commandAlias": "romance.approval",
+          "arguments": {
+            "companion": "minsc",
+            "delta": 25
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "minsc_approval"
+        },
+        {
+          "kind": "cleanup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "restored"
+        }
+      ]
+    },
+    {
+      "id": "v22-console-rescue-and-targeting",
+      "kind": "integration",
+      "runtime": "lua",
+      "timeoutMs": 60000,
+      "fixture": {
+        "modules": [
+          {
+            "name": "bg3.exe",
+            "size": 262144
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "setup"
+        },
+        {
+          "kind": "action",
+          "widgetId": "baldursgate3.console/extra-movement",
+          "value": 0
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "hooked"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "game_lookup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "baldursgate3.console/guaranteed-spell-dc",
+          "enabled": true
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "spell_dc_on"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "baldursgate3.console/guaranteed-spell-dc",
+          "enabled": false
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "spell_dc_off"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "baldursgate3.console/mute-banter",
+          "enabled": true
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "mute_banter_on"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "baldursgate3.console/mute-banter",
+          "enabled": false
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "mute_banter_off"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/resources",
+          "commandAlias": "resource.add",
+          "arguments": {
+            "id": "r55",
+            "amount": 2,
+            "target": "gale"
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "gale_warlock_lvl9"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/effects",
+          "commandAlias": "effect.set",
+          "arguments": {
+            "id": "e780",
+            "enabled": true,
+            "target": "shadowheart"
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "shadowheart_shar_plaque"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/effects",
+          "commandAlias": "effect.set",
+          "arguments": {
+            "id": "e783",
+            "enabled": true,
+            "target": "player"
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "bound_weapon"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/passives",
+          "commandAlias": "passive.add",
+          "arguments": {
+            "names": [
+              "FightingStyle_TwoWeaponFighting"
+            ],
+            "target": "karlach"
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "karlach_passive"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/console",
+          "commandAlias": "console.exec",
+          "arguments": {
+            "kind": "spell",
+            "mode": "apply",
+            "values": [
+              "Zone_Mag_WeaponAction_GiantBlade"
+            ],
+            "target": "player"
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "console_spell_on"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/console",
+          "commandAlias": "console.exec",
+          "arguments": {
+            "kind": "spell",
+            "mode": "remove",
+            "values": [
+              "Zone_Mag_WeaponAction_GiantBlade"
+            ],
+            "target": "player"
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "console_spell_off"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/console",
+          "commandAlias": "console.rescueJaheira",
+          "arguments": {
+            "action": "recruit"
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "rescue_jaheira"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/console",
+          "commandAlias": "console.shadowheartFlag",
+          "arguments": {
+            "flag": "wolf_dream",
+            "enabled": true
+          }
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/console",
+          "commandAlias": "console.shadowheartFlag",
+          "arguments": {
+            "flag": "nightsong",
+            "enabled": true
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "rescue_sh_flags"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "reset_log"
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "baldursgate3.console/console",
+          "commandAlias": "console.backgroundGoal",
+          "arguments": {
+            "goal": "174fb83b-d81d-46c5-847d-637009d89aa5",
+            "background": "9c38904c-4aed-4d22-9038-fc7d103aaed5",
+            "target": "player"
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "background_goal"
+        },
+        {
+          "kind": "cleanup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/smoke.lua",
+          "entrySymbol": "restored"
+        }
+      ]
+    }
+  ]
+}

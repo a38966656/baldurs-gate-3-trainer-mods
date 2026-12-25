@@ -18,7 +18,7 @@ Includes **Smart Dice** (auto Nat 20 on dialogue and skill checks without breaki
 - [Installation and Usage](#installation-and-usage)
 - [Documentation](#documentation)
 - [Frequently Asked Questions](#frequently-asked-questions)
-- [Package Manifest](#package-manifest)
+- [Package Source Code](#package-source-code)
 
 ---
 
@@ -88,6 +88,11 @@ Yes — the built-in **Companion Romance & Flags Panel** modifies approval, dati
 
 ---
 
-## Package Manifest
+## Package Source Code
 
-Structured feature metadata: [`packages/baldurs-gate-3.studio/manifest.json`](packages/baldurs-gate-3.studio/manifest.json)
+This repository includes the full trainer package source code (`baldursgate3.console`) — Lua runtime hooks, native memory mods, Patch 8 data tables, 6 custom HTML/JS panels, 6-locale i18n bundles, and smoke tests:
+
+- **Package Manifest & Definition:** [`packages/baldursgate3.console/package.json`](packages/baldursgate3.console/package.json) | [`packages/baldurs-gate-3.studio/manifest.json`](packages/baldurs-gate-3.studio/manifest.json)
+- **Lua Runtime & Native Mods:** [`packages/baldursgate3.console/lua/main.lua`](packages/baldursgate3.console/lua/main.lua), [`lua/game.lua`](packages/baldursgate3.console/lua/game.lua), [`lua/bridge.lua`](packages/baldursgate3.console/lua/bridge.lua), [`lua/native_mods.lua`](packages/baldursgate3.console/lua/native_mods.lua)
+- **Custom Surface Frontends (HTML/JS):** [`frontend/items/`](packages/baldursgate3.console/frontend/items/index.html), [`frontend/passives/`](packages/baldursgate3.console/frontend/passives/index.html), [`frontend/effects/`](packages/baldursgate3.console/frontend/effects/index.html), [`frontend/resources/`](packages/baldursgate3.console/frontend/resources/index.html), [`frontend/romance/`](packages/baldursgate3.console/frontend/romance/index.html), [`frontend/console/`](packages/baldursgate3.console/frontend/console/index.html)
+- **Smoke Tests:** [`packages/baldursgate3.console/tests/smoke.lua`](packages/baldursgate3.console/tests/smoke.lua)

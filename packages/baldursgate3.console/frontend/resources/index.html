@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Action Resources</title>
+<style>
+  .row-item { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: start; cursor: pointer; }
+</style>
+</head><body class="hm-surface">
+<main class="hm-stack">
+  <div class="hm-field-grid">
+    <label class="hm-field"><span id="t-search">Search resources</span>
+      <input id="search" class="hm-input" type="search" autocomplete="off">
+    </label>
+    <label class="hm-field"><span id="t-group">Category</span>
+      <select id="group" class="hm-select"></select>
+    </label>
+    <label class="hm-field"><span id="t-target">Target</span>
+      <select id="target" class="hm-select"></select>
+    </label>
+    <label class="hm-field"><span id="t-amount">Amount to add</span>
+      <input id="amount" class="hm-input" type="number" min="1" max="100" step="1" value="5">
+    </label>
+  </div>
+  <div class="hm-cluster">
+    <button id="btn-add" class="hm-button hm-button-primary" type="button" disabled>Add Points</button>
+    <button id="btn-unl-on" class="hm-button hm-button-secondary" type="button" disabled>Unlimited On</button>
+    <button id="btn-unl-off" class="hm-button hm-button-ghost" type="button" disabled>Unlimited Off</button>
+  </div>
+  <div id="count" class="hm-meta" aria-live="polite"></div>
+  <div id="results" class="hm-list" role="listbox"></div>
+  <div id="status" class="hm-description" role="status" aria-live="polite"></div>
+</main>
+<script type="module">
+import { connectLocalized, el, node, fmt, failureText, matches, rowLabel, catLabel, MAX_ROWS } from "./common.js";
+import { RESOURCES } from "./resources-data.js";
+
+const TARGETS = ["player", "party", "shadowheart", "astarion", "gale", "karlach", "laezel", "wyll", "halsin", "minthara", "minsc", "jaheira"];
+let selected = null, busy = false, customStatus = "";
+const activeUnl = new Set();
+
+const conn = connectLocalized(() => render(), () => { rebuildGroups(); rebuildTargets(); render(); });
+function t(k, fb) { return (conn.text && conn.text[k]) || fb || k; }
+function lbl(r) { return rowLabel(r, conn.locale); }
+
+function rebuildTargets() {
+  const cur = el("target").value || "player";
+  el("target").replaceChildren();
+  for (const key of TARGETS) {
+    const o = node("option", "", t("tgt_" + key, key));
+    o.value = key;
+    el("target").append(o);
+  }
+  el("target").value = TARGETS.includes(cur) ? cur : "player";
+}
+
+function rebuildGroups() {
+  const cur = el("group").value || "all";
+  el("group").replaceChildren();
+  const keys = ["all", ...new Set(RESOURCES.map(r => r.g))];
+  for (const g of keys) {
+    const o = node("option", "", g === "all" ? t("all", "All") : catLabel(conn.text, g));
+    o.value = g;
+    el("group").append(o);
+  }
+  el("group").value = keys.includes(cur) ? cur : "all";
+}
+
+function render() {
+  el("t-search").textContent = t("search", "Search resources");
+  el("t-group").textContent = t("group", "Category");
+  el("t-target").textContent = t("targetLabel", "Target");
+  el("t-amount").textContent = t("amount", "Amount to add");
+  el("btn-add").textContent = t("btnAdd", "Add Points");
+  el("btn-unl-on").textContent = t("btnUnlOn", "Unlimited On");
+  el("btn-unl-off").textContent = t("btnUnlOff", "Unlimited Off");
+  if (!customStatus) el("status").textContent = t("statusWaiting", "Waiting for game...");
+
+  const q = el("search").value.trim().toLowerCase();
+  const g = el("group").value || "all";
+  const tgt = el("target").value || "player";
+  const shown = RESOURCES.filter(r => (g === "all" || r.g === g) && matches(r, q, conn.locale, conn.text));
+  el("count").textContent = fmt(t("count", "{shown} resources"), { shown: shown.length });
+  el("results").replaceChildren(...shown.slice(0, MAX_ROWS).map(r => {
+    const activeKey = tgt + ":" + r.id;
+    const row = node("button", "hm-button hm-button-ghost row-item" + (selected && selected.id === r.id ? " hm-selected" : ""));
+    row.type = "button";
+    row.setAttribute("role", "option");
+    row.setAttribute("aria-selected", String(!!selected && selected.id === r.id));
+    row.append(
+      node("span", "", lbl(r) + (activeUnl.has(activeKey) ? " [∞]" : "")),
+      node("span", "hm-meta", catLabel(conn.text, r.g))
+    );
+    row.addEventListener("click", () => { selected = r; customStatus = lbl(r); el("status").textContent = customStatus; render(); });
+    return row;
+  }));
+
+  const ready = conn.state === "active" && !busy && !!selected;
+  const amt = Number(el("amount").value);
+  const amtOk = Number.isInteger(amt) && amt >= 1 && amt <= 100;
+  el("btn-add").disabled = !ready || !amtOk;
+  el("btn-unl-on").disabled = !ready;
+  el("btn-unl-off").disabled = !ready;
+}
+
+el("search").addEventListener("input", render);
+el("group").addEventListener("change", render);
+el("target").addEventListener("change", render);
+el("amount").addEventListener("input", render);
+
+el("btn-add").addEventListener("click", async () => {
+  if (!selected || busy) return;
+  busy = true; render();
+  const target = el("target").value || "player";
+  try {
+    await conn.sdk.commands.execute("resource.add", { id: selected.id, amount: Number(el("amount").value), target });
+    customStatus = fmt(t("msgAdded", "Added +{n} {name}."), { n: el("amount").value, name: lbl(selected) });
+    el("status").textContent = customStatus;
+  } catch (e) { customStatus = failureText(conn.text, t("btnAdd", "Add"), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+});
+
+for (const [btnId, enabled] of [["btn-unl-on", true], ["btn-unl-off", false]]) {
+  el(btnId).addEventListener("click", async () => {
+    if (!selected || busy) return;
+    busy = true; render();
+    const target = el("target").value || "player";
+    try {
+      await conn.sdk.commands.execute("resource.unlimited", { id: selected.id, enabled, target });
+      const activeKey = target + ":" + selected.id;
+      if (enabled) activeUnl.add(activeKey); else activeUnl.delete(activeKey);
+      customStatus = fmt(t(enabled ? "msgUnlOn" : "msgUnlOff", "Updated {name}."), { name: lbl(selected) });
+      el("status").textContent = customStatus;
+    } catch (e) { customStatus = failureText(conn.text, t(enabled ? "btnUnlOn" : "btnUnlOff"), e); el("status").textContent = customStatus; }
+    finally { busy = false; render(); }
+  });
+}
+
+rebuildGroups();
+rebuildTargets();
+render();
+</script>
+</body></html>

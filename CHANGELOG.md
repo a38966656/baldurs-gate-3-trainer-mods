@@ -2,6 +2,11 @@
 
 All notable updates to the **Baldur's Gate 3 Trainer & Mods (Patch 8 Hotfix 3 | DX11 & Vulkan)** repository.
 
+## [2.3.0] - 2026-12-25
+
+### Added
+- Published full `packages/baldursgate3.console/` source code: Lua engine backend (`main.lua`, `game.lua`, `bridge.lua`, `native_mods.lua`, `data/*.lua`), all 6 custom HTML/JS panels (`items`, `passives`, `effects`, `resources`, `romance`, `console`), 6-locale i18n bundles, and `tests/smoke.lua`.
+
 ## [2.2.1] - 2026-12-25
 
 ### Added

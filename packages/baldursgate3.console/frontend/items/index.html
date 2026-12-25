@@ -1,0 +1,132 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Item Spawner</title>
+<style>
+  .row-item { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: start; cursor: pointer; }
+</style>
+</head><body class="hm-surface">
+<main class="hm-stack">
+  <div class="hm-field-grid">
+    <label class="hm-field"><span id="t-search">Search items</span>
+      <input id="search" class="hm-input" type="search" autocomplete="off">
+    </label>
+    <label class="hm-field"><span id="t-group">Category</span>
+      <select id="group" class="hm-select"></select>
+    </label>
+    <label class="hm-field"><span id="t-qty">Quantity</span>
+      <input id="qty" class="hm-input" type="number" min="1" max="99999" step="1" value="1">
+    </label>
+  </div>
+  <div class="hm-cluster">
+    <button id="btn-give" class="hm-button hm-button-primary" type="button" disabled>Add to Inventory</button>
+  </div>
+  <div id="count" class="hm-meta" aria-live="polite"></div>
+  <div id="results" class="hm-list" role="listbox"></div>
+
+  <section class="hm-card hm-stack-sm">
+    <label class="hm-field"><span id="t-custom">Custom UUID Batch Spawner (comma-separated)</span>
+      <input id="custom-uuids" class="hm-input" type="text" autocomplete="off" placeholder="00000000-0000-0000-0000-000000000000">
+    </label>
+    <div class="hm-cluster">
+      <button id="btn-custom" class="hm-button hm-button-secondary hm-button-sm" type="button" disabled>Spawn Custom UUIDs</button>
+    </div>
+  </section>
+
+  <div id="status" class="hm-description" role="status" aria-live="polite"></div>
+</main>
+<script type="module">
+import { connectLocalized, el, node, fmt, failureText, matches, rowLabel, catLabel, MAX_ROWS } from "./common.js";
+import { ITEMS } from "./items-data.js";
+
+const GUID_RX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+let selected = null, busy = false, customStatus = "";
+const conn = connectLocalized(() => render(), () => { rebuildGroups(); render(); });
+function t(k, fb) { return (conn.text && conn.text[k]) || fb || k; }
+function lbl(i) { return rowLabel(i, conn.locale); }
+
+function rebuildGroups() {
+  const cur = el("group").value || "all";
+  el("group").replaceChildren();
+  const order = ["cat_essentials", "cat_consumables", "cat_treasure_bags", "cat_gear_sets", "cat_weapons", "cat_armor", "cat_accessories", "cat_gloves_boots", "cat_camp_clothes", "cat_instruments", "cat_quest_special"];
+  const present = new Set(ITEMS.map(i => i.g));
+  const keys = ["all", ...order.filter(k => present.has(k))];
+  for (const g of keys) {
+    const o = node("option", "", g === "all" ? t("all", "All") : catLabel(conn.text, g));
+    o.value = g;
+    el("group").append(o);
+  }
+  el("group").value = keys.includes(cur) ? cur : "all";
+}
+
+function validQty() {
+  const n = Number(el("qty").value);
+  return Number.isInteger(n) && n >= 1 && n <= 99999;
+}
+
+function parseCustomUuids() {
+  return el("custom-uuids").value.split(",").map(s => s.trim()).filter(s => GUID_RX.test(s));
+}
+
+function render() {
+  el("t-search").textContent = t("search", "Search items");
+  el("t-group").textContent = t("group", "Category");
+  el("t-qty").textContent = t("qty", "Quantity");
+  el("btn-give").textContent = t("btnGive", "Add to Inventory");
+  el("t-custom").textContent = t("customLabel", "Custom UUID Batch Spawner (comma-separated)");
+  el("btn-custom").textContent = t("btnCustom", "Spawn Custom UUIDs");
+  if (!customStatus) el("status").textContent = t("statusWaiting", "Waiting for game...");
+
+  const q = el("search").value.trim().toLowerCase();
+  const g = el("group").value || "all";
+  const shown = ITEMS.filter(i => (g === "all" || i.g === g) && matches(i, q, conn.locale, conn.text));
+  el("count").textContent = shown.length > MAX_ROWS
+    ? fmt(t("countMore", "Showing {max} of {total}. Search to narrow."), { max: MAX_ROWS, total: shown.length })
+    : fmt(t("count", "{total} items"), { total: shown.length });
+
+  el("results").replaceChildren(...shown.slice(0, MAX_ROWS).map(item => {
+    const row = node("button", "hm-button hm-button-ghost row-item" + (selected && selected.id === item.id ? " hm-selected" : ""));
+    row.type = "button";
+    row.setAttribute("role", "option");
+    row.setAttribute("aria-selected", String(!!selected && selected.id === item.id));
+    row.append(node("span", "", lbl(item)), node("span", "hm-meta", catLabel(conn.text, item.g)));
+    row.addEventListener("click", () => { selected = item; customStatus = lbl(item); el("status").textContent = customStatus; render(); });
+    return row;
+  }));
+
+  const ready = conn.state === "active" && !busy && validQty();
+  el("btn-give").disabled = !ready || !selected;
+  el("btn-custom").disabled = !ready || parseCustomUuids().length === 0;
+}
+
+for (const id of ["search", "qty", "custom-uuids"]) el(id).addEventListener("input", render);
+el("group").addEventListener("change", render);
+
+el("btn-give").addEventListener("click", async () => {
+  if (!selected || busy) return;
+  busy = true; render();
+  try {
+    const args = selected.treasure ? { treasure: selected.treasure }
+      : selected.spawn ? { spawn: selected.spawn }
+      : { templates: selected.templates, quantity: Number(el("qty").value) };
+    await conn.sdk.commands.execute("item.add", args);
+    customStatus = fmt(t("msgGiven", "Added {name}."), { name: lbl(selected) });
+    el("status").textContent = customStatus;
+  } catch (e) { customStatus = failureText(conn.text, t("btnGive", "Add"), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+});
+
+el("btn-custom").addEventListener("click", async () => {
+  const uuids = parseCustomUuids();
+  if (!uuids.length || busy) return;
+  busy = true; render();
+  try {
+    await conn.sdk.commands.execute("item.add", { templates: uuids.slice(0, 64), quantity: Number(el("qty").value) });
+    customStatus = fmt(t("msgCustom", "Spawned {count} custom UUID(s)."), { count: Math.min(uuids.length, 64) });
+    el("status").textContent = customStatus;
+  } catch (e) { customStatus = failureText(conn.text, t("btnCustom", "Spawn"), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+});
+
+rebuildGroups();
+render();
+</script>
+</body></html>

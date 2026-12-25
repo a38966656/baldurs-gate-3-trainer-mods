@@ -1,0 +1,119 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spells &amp; Effects</title>
+<style>
+  .row-item { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: start; cursor: pointer; }
+</style>
+</head><body class="hm-surface">
+<main class="hm-stack">
+  <div class="hm-field-grid">
+    <label class="hm-field"><span id="t-search">Search spells &amp; effects</span>
+      <input id="search" class="hm-input" type="search" autocomplete="off">
+    </label>
+    <label class="hm-field"><span id="t-group">Category</span>
+      <select id="group" class="hm-select"></select>
+    </label>
+    <label class="hm-field"><span id="t-target">Target</span>
+      <select id="target" class="hm-select"></select>
+    </label>
+  </div>
+  <div class="hm-cluster">
+    <button id="btn-on" class="hm-button hm-button-primary" type="button" disabled>Apply / Enable</button>
+    <button id="btn-off" class="hm-button hm-button-secondary" type="button" disabled>Remove / Disable</button>
+  </div>
+  <div id="count" class="hm-meta" aria-live="polite"></div>
+  <div id="results" class="hm-list" role="listbox"></div>
+  <div id="status" class="hm-description" role="status" aria-live="polite"></div>
+</main>
+<script type="module">
+import { connectLocalized, el, node, fmt, failureText, matches, rowLabel, catLabel, MAX_ROWS } from "./common.js";
+import { EFFECTS } from "./effects-data.js";
+
+const TARGETS = ["player", "party", "shadowheart", "astarion", "gale", "karlach", "laezel", "wyll", "halsin", "minthara", "minsc", "jaheira"];
+let selected = null, busy = false, customStatus = "";
+const activeSet = new Set();
+const conn = connectLocalized(() => render(), () => { rebuildGroups(); rebuildTargets(); render(); });
+function t(k, fb) { return (conn.text && conn.text[k]) || fb || k; }
+function lbl(e) { return rowLabel(e, conn.locale); }
+
+function rebuildTargets() {
+  const cur = el("target").value || "player";
+  el("target").replaceChildren();
+  for (const key of TARGETS) {
+    const o = node("option", "", t("tgt_" + key, key));
+    o.value = key;
+    el("target").append(o);
+  }
+  el("target").value = TARGETS.includes(cur) ? cur : "player";
+}
+
+function rebuildGroups() {
+  const cur = el("group").value || "all";
+  el("group").replaceChildren();
+  const order = ["cat_patch8_spells", "cat_honour_spells", "cat_combat_buffs", "cat_proficiency", "cat_resistances", "cat_weapon_buffs", "cat_spells_other", "cat_statuses", "cat_tags_story"];
+  const present = new Set(EFFECTS.map(e => e.g));
+  const keys = ["all", ...order.filter(k => present.has(k))];
+  for (const g of keys) {
+    const o = node("option", "", g === "all" ? t("all", "All") : catLabel(conn.text, g));
+    o.value = g;
+    el("group").append(o);
+  }
+  el("group").value = keys.includes(cur) ? cur : "all";
+}
+
+function render() {
+  el("t-search").textContent = t("search", "Search spells & effects");
+  el("t-group").textContent = t("group", "Category");
+  el("t-target").textContent = t("targetLabel", "Target");
+  el("btn-on").textContent = t("btnOn", "Apply / Enable");
+  el("btn-off").textContent = t("btnOff", "Remove / Disable");
+  if (!customStatus) el("status").textContent = t("statusWaiting", "Waiting for game...");
+
+  const q = el("search").value.trim().toLowerCase();
+  const g = el("group").value || "all";
+  const tgt = el("target").value || "player";
+  const shown = EFFECTS.filter(e => (g === "all" || e.g === g) && matches(e, q, conn.locale, conn.text));
+  el("count").textContent = shown.length > MAX_ROWS
+    ? fmt(t("countMore", "Showing {max} of {total}. Refine search."), { max: MAX_ROWS, total: shown.length })
+    : fmt(t("count", "{total} entries"), { total: shown.length });
+
+  el("results").replaceChildren(...shown.slice(0, MAX_ROWS).map(e => {
+    const activeKey = tgt + ":" + e.id;
+    const row = node("button", "hm-button hm-button-ghost row-item" + (selected && selected.id === e.id ? " hm-selected" : ""));
+    row.type = "button";
+    row.setAttribute("role", "option");
+    row.setAttribute("aria-selected", String(!!selected && selected.id === e.id));
+    row.append(node("span", "", lbl(e) + (activeSet.has(activeKey) ? " ✓" : "")), node("span", "hm-meta", catLabel(conn.text, e.g)));
+    row.addEventListener("click", () => { selected = e; customStatus = lbl(e); el("status").textContent = customStatus; render(); });
+    return row;
+  }));
+
+  const ready = conn.state === "active" && !busy && !!selected;
+  el("btn-on").disabled = !ready;
+  el("btn-off").disabled = !ready || !selected.reversible;
+}
+
+el("search").addEventListener("input", render);
+el("group").addEventListener("change", render);
+el("target").addEventListener("change", render);
+
+for (const [btnId, enabled] of [["btn-on", true], ["btn-off", false]]) {
+  el(btnId).addEventListener("click", async () => {
+    if (!selected || busy) return;
+    busy = true; render();
+    const target = el("target").value || "player";
+    try {
+      await conn.sdk.commands.execute("effect.set", { id: selected.id, enabled, target });
+      const activeKey = target + ":" + selected.id;
+      if (enabled) activeSet.add(activeKey); else activeSet.delete(activeKey);
+      customStatus = fmt(t(enabled ? "msgOn" : "msgOff", "Done: {name}"), { name: lbl(selected) });
+      el("status").textContent = customStatus;
+    } catch (e) { customStatus = failureText(conn.text, t(enabled ? "btnOn" : "btnOff"), e); el("status").textContent = customStatus; }
+    finally { busy = false; render(); }
+  });
+}
+
+rebuildGroups();
+rebuildTargets();
+render();
+</script>
+</body></html>

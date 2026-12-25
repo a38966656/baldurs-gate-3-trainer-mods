@@ -1,0 +1,2693 @@
+{
+  "id": "baldursgate3.console",
+  "version": "2.2.0",
+  "displayName": "Baldur's Gate III Complete Suite",
+  "runtime": {
+    "files": [
+      {
+        "path": "lua/main.lua",
+        "runtime": "lua"
+      },
+      {
+        "path": "lua/bridge.lua",
+        "runtime": "lua"
+      },
+      {
+        "path": "lua/game.lua",
+        "runtime": "lua"
+      },
+      {
+        "path": "lua/native_mods.lua",
+        "runtime": "lua"
+      },
+      {
+        "path": "lua/helpers/hook.lua",
+        "runtime": "lua"
+      },
+      {
+        "path": "lua/data/effects.lua",
+        "runtime": "lua"
+      },
+      {
+        "path": "lua/data/resources.lua",
+        "runtime": "lua"
+      },
+      {
+        "path": "lua/data/forms.lua",
+        "runtime": "lua"
+      },
+      {
+        "path": "lua/data/romance.lua",
+        "runtime": "lua"
+      }
+    ],
+    "runnables": [
+      {
+        "id": "enable",
+        "kind": "enable",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "enable"
+      },
+      {
+        "id": "disable",
+        "kind": "disable",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "disable"
+      },
+      {
+        "id": "add-gold",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "addGold",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999999
+            }
+          }
+        }
+      },
+      {
+        "id": "add-experience",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "addExperience",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000
+            }
+          }
+        }
+      },
+      {
+        "id": "add-inspiration",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "addInspiration"
+      },
+      {
+        "id": "add-tadpole",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "addTadpole"
+      },
+      {
+        "id": "restore-party",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "restoreParty"
+      },
+      {
+        "id": "reset-cooldowns",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "resetCooldowns"
+      },
+      {
+        "id": "restore-action-points",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "restoreActionPoints"
+      },
+      {
+        "id": "respec",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "respec"
+      },
+      {
+        "id": "party-limit",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "setPartyLimit",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          }
+        }
+      },
+      {
+        "id": "jump-distance-set",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "jumpDistanceSet",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "string",
+              "enum": [
+                "1",
+                "5",
+                "20",
+                "1000"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "no-fall-damage-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "noFallDamageOn"
+      },
+      {
+        "id": "no-fall-damage-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "noFallDamageOff"
+      },
+      {
+        "id": "extra-movement",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "extraMovementSet",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20000
+            }
+          }
+        }
+      },
+      {
+        "id": "carry-capacity-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "carryCapacityOn"
+      },
+      {
+        "id": "carry-capacity-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "carryCapacityOff"
+      },
+      {
+        "id": "transform-set",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "transformSet",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "string",
+              "enum": [
+                "none",
+                "0a92990c-addc-4e52-80f3-8ef926ca7960",
+                "47a6ceac-0788-4a51-a96e-3eabf7c11768",
+                "8263edbc-154b-4c2c-aa23-125c590cce6c",
+                "319efbbe-f9f3-4584-804e-3e17d47d1136",
+                "07d79901-9cb9-41e7-a289-e8b38432d24e",
+                "3aeaed52-befb-4978-bb8b-b88314a16af5",
+                "c5cb9126-7654-4539-b141-a22063277c93",
+                "195f1804-e883-45ec-8586-1ad6820672f7",
+                "a8240a68-1d48-4391-a878-765bcb1390e0",
+                "339f59a2-8c01-4834-a8d7-5a80fb50c972",
+                "dc2cbb9b-d6d6-438b-8fad-cb6fb1b2f87e",
+                "1dec67df-4ff5-4369-a8eb-5b2f786cb19a",
+                "e3b5c786-71f1-485f-a1d0-55e42cd33261",
+                "f96c7ea3-740e-40df-bbcc-d1d65e43dfa5",
+                "4032b967-ac05-4dc4-ab75-429774e1f614",
+                "458fa72d-10e7-46bd-896b-0bb60e71bb29",
+                "14ac9a0f-02ab-422f-b848-069c717d4203",
+                "ce83b623-fb0e-46c9-9d0d-d84907228df3",
+                "2fbd583e-0507-41c7-be06-15b1f77797d8",
+                "080a7d08-11a3-4a07-973e-0c48c1bcacca",
+                "303f8bbc-0a71-4c85-a82f-6be9b92b8336",
+                "f67ff967-753a-41ed-927b-7447fdccffb2",
+                "6a23cdcd-f10b-4e5f-b222-b23a12a57f24",
+                "05705023-c3c0-40b3-a6ed-f210e8136c1e",
+                "0fa52982-b0b8-42ea-88ec-575602e18f6c",
+                "8bdc382b-a31e-4c1c-8987-656ceb333f05",
+                "e117f546-d817-42cb-a6b7-b9eecd3598e4",
+                "f44ca723-5912-4634-93ad-ec5ae178fa1d",
+                "89e84eea-13f8-4a3e-a7a7-2280b8e0d0a7"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "fog-of-war-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "fogOfWarOn"
+      },
+      {
+        "id": "fog-of-war-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "fogOfWarOff"
+      },
+      {
+        "id": "effect-set",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "effectSet",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "id",
+            "enabled"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^e[0-9]+$"
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "target": {
+              "type": "string",
+              "enum": [
+                "player",
+                "party",
+                "shadowheart",
+                "astarion",
+                "gale",
+                "karlach",
+                "laezel",
+                "wyll",
+                "halsin",
+                "minthara",
+                "minsc",
+                "jaheira"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "resource-add",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "resourceAdd",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "id",
+            "amount"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^r[0-9]+$"
+            },
+            "amount": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "target": {
+              "type": "string",
+              "enum": [
+                "player",
+                "party",
+                "shadowheart",
+                "astarion",
+                "gale",
+                "karlach",
+                "laezel",
+                "wyll",
+                "halsin",
+                "minthara",
+                "minsc",
+                "jaheira"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "resource-unlimited",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "resourceUnlimited",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "id",
+            "enabled"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^r[0-9]+$"
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "target": {
+              "type": "string",
+              "enum": [
+                "player",
+                "party",
+                "shadowheart",
+                "astarion",
+                "gale",
+                "karlach",
+                "laezel",
+                "wyll",
+                "halsin",
+                "minthara",
+                "minsc",
+                "jaheira"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "passive-add",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "passiveAdd",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "names"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "names": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 64,
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.-]+$",
+                "maxLength": 200
+              }
+            },
+            "target": {
+              "type": "string",
+              "enum": [
+                "player",
+                "party",
+                "shadowheart",
+                "astarion",
+                "gale",
+                "karlach",
+                "laezel",
+                "wyll",
+                "halsin",
+                "minthara",
+                "minsc",
+                "jaheira"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "passive-remove",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "passiveRemove",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "names"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "names": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 64,
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.-]+$",
+                "maxLength": 200
+              }
+            },
+            "target": {
+              "type": "string",
+              "enum": [
+                "player",
+                "party",
+                "shadowheart",
+                "astarion",
+                "gale",
+                "karlach",
+                "laezel",
+                "wyll",
+                "halsin",
+                "minthara",
+                "minsc",
+                "jaheira"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "item-add",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "itemAdd",
+        "parameterSchema": {
+          "type": "object",
+          "required": [],
+          "additionalProperties": false,
+          "properties": {
+            "templates": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 64,
+              "items": {
+                "type": "string",
+                "pattern": "^[0-9a-fA-F-]{36}$"
+              }
+            },
+            "treasure": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_]+$",
+              "maxLength": 100
+            },
+            "spawn": {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F-]{36}$"
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 99999
+            }
+          }
+        }
+      },
+      {
+        "id": "rescue-party",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "rescueParty"
+      },
+      {
+        "id": "long-rest",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "longRest"
+      },
+      {
+        "id": "short-rest",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "shortRest"
+      },
+      {
+        "id": "magic-mirror",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "magicMirror"
+      },
+      {
+        "id": "hirelings",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "hirelings"
+      },
+      {
+        "id": "clear-crimes",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "clearCrimes"
+      },
+      {
+        "id": "stop-dialog",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "stopDialog"
+      },
+      {
+        "id": "party-invuln-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "partyInvulnOn"
+      },
+      {
+        "id": "party-invuln-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "partyInvulnOff"
+      },
+      {
+        "id": "party-safe-move-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "partySafeMoveOn"
+      },
+      {
+        "id": "party-safe-move-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "partySafeMoveOff"
+      },
+      {
+        "id": "anti-crit-fail-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "antiCritFailOn"
+      },
+      {
+        "id": "anti-crit-fail-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "antiCritFailOff"
+      },
+      {
+        "id": "dialogue-nat20-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "dialogueNat20On"
+      },
+      {
+        "id": "dialogue-nat20-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "dialogueNat20Off"
+      },
+      {
+        "id": "saving-throw-nat20-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "savingThrowNat20On"
+      },
+      {
+        "id": "saving-throw-nat20-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "savingThrowNat20Off"
+      },
+      {
+        "id": "guaranteed-crits-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "guaranteedCritsOn"
+      },
+      {
+        "id": "guaranteed-crits-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "guaranteedCritsOff"
+      },
+      {
+        "id": "custom-dice-floor",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "customDiceFloorSet",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20
+            }
+          }
+        }
+      },
+      {
+        "id": "romance-inspect",
+        "kind": "query",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "romanceInspect"
+      },
+      {
+        "id": "romance-dating",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "romanceSetDating",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "companion",
+            "enabled"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "companion": {
+              "type": "string",
+              "enum": [
+                "shadowheart",
+                "astarion",
+                "gale",
+                "karlach",
+                "laezel",
+                "wyll",
+                "halsin",
+                "minthara"
+              ]
+            },
+            "enabled": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      {
+        "id": "romance-partnered",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "romanceSetPartnered",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "companion",
+            "enabled"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "companion": {
+              "type": "string",
+              "enum": [
+                "shadowheart",
+                "astarion",
+                "gale",
+                "karlach",
+                "laezel",
+                "wyll",
+                "halsin",
+                "minthara"
+              ]
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "cleanSwitch": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      {
+        "id": "romance-clear-locks",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "romanceClearLocks",
+        "parameterSchema": {
+          "type": "object",
+          "required": [],
+          "additionalProperties": false,
+          "properties": {
+            "companion": {
+              "type": "string",
+              "enum": [
+                "all",
+                "shadowheart",
+                "astarion",
+                "gale",
+                "karlach",
+                "laezel",
+                "wyll",
+                "halsin",
+                "minthara"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "romance-unlock-double-dating",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "romanceUnlockDoubleDating"
+      },
+      {
+        "id": "romance-stable",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "romanceSetStable",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "enabled"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      {
+        "id": "romance-halsin-secondary",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "romanceSetHalsinSecondary",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "enabled"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      {
+        "id": "romance-halsin-flirt",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "romanceHalsinFlirtPrep"
+      },
+      {
+        "id": "romance-kiss",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "romanceSetKiss",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "version"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "version": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "romance-approval",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "romanceChangeApproval",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "companion",
+            "delta"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "companion": {
+              "type": "string",
+              "enum": [
+                "shadowheart",
+                "astarion",
+                "gale",
+                "karlach",
+                "laezel",
+                "wyll",
+                "halsin",
+                "minthara",
+                "minsc",
+                "jaheira"
+              ]
+            },
+            "delta": {
+              "type": "integer",
+              "minimum": -100,
+              "maximum": 100
+            }
+          }
+        }
+      },
+      {
+        "id": "game-speed-set",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "gameSpeedSet",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "string",
+              "enum": [
+                "1x",
+                "2x",
+                "3x",
+                "4x"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "dice-override-set",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "diceOverrideSet",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "string",
+              "enum": [
+                "off",
+                "20",
+                "30",
+                "40",
+                "crit_fail"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "approval-modifier-set",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "approvalModifierSet",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "string",
+              "enum": [
+                "off",
+                "no_negative",
+                "small_bonus",
+                "super_bonus"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "bonus-combat-xp-set",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "bonusCombatXpSet",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 999999
+            }
+          }
+        }
+      },
+      {
+        "id": "attr-target-set",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "attrTargetSet",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "string",
+              "enum": [
+                "player",
+                "shadowheart",
+                "astarion",
+                "gale",
+                "karlach",
+                "laezel",
+                "wyll",
+                "halsin",
+                "minthara",
+                "minsc",
+                "jaheira"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "set-strength",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "setStrength",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30
+            }
+          }
+        }
+      },
+      {
+        "id": "set-dexterity",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "setDexterity",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30
+            }
+          }
+        }
+      },
+      {
+        "id": "set-constitution",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "setConstitution",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30
+            }
+          }
+        }
+      },
+      {
+        "id": "set-intelligence",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "setIntelligence",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30
+            }
+          }
+        }
+      },
+      {
+        "id": "set-wisdom",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "setWisdom",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30
+            }
+          }
+        }
+      },
+      {
+        "id": "set-charisma",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "setCharisma",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30
+            }
+          }
+        }
+      },
+      {
+        "id": "guaranteed-spell-dc-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "guaranteedSpellDcOn"
+      },
+      {
+        "id": "guaranteed-spell-dc-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "guaranteedSpellDcOff"
+      },
+      {
+        "id": "mute-banter-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "muteBanterOn"
+      },
+      {
+        "id": "mute-banter-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "muteBanterOff"
+      },
+      {
+        "id": "console-exec",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "consoleExec",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "kind",
+            "mode",
+            "values"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "spell",
+                "boost",
+                "status",
+                "weaponStatus",
+                "passive",
+                "flag",
+                "tag"
+              ]
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "apply",
+                "remove"
+              ]
+            },
+            "values": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 32,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              }
+            },
+            "target": {
+              "type": "string",
+              "enum": [
+                "player",
+                "party",
+                "shadowheart",
+                "astarion",
+                "gale",
+                "karlach",
+                "laezel",
+                "wyll",
+                "halsin",
+                "minthara",
+                "minsc",
+                "jaheira"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "console-inspect-rescue",
+        "kind": "query",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "consoleInspectRescue",
+        "parameterSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        }
+      },
+      {
+        "id": "console-rescue-jaheira",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "consoleRescueJaheira",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "recruit",
+                "dismiss"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "console-shadowheart-flag",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "consoleShadowheartFlag",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "flag",
+            "enabled"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "flag": {
+              "type": "string",
+              "enum": [
+                "wolf_dream",
+                "nightsong"
+              ]
+            },
+            "enabled": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      {
+        "id": "console-background-goal",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "consoleBackgroundGoal",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "goal",
+            "background"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "goal": {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F-]{36}$"
+            },
+            "background": {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F-]{36}$"
+            },
+            "target": {
+              "type": "string",
+              "enum": [
+                "player",
+                "party",
+                "shadowheart",
+                "astarion",
+                "gale",
+                "karlach",
+                "laezel",
+                "wyll",
+                "halsin",
+                "minthara",
+                "minsc",
+                "jaheira"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "frontend": {
+    "surfaces": [
+      {
+        "id": "romance",
+        "kind": "web-inline",
+        "groupId": "romance",
+        "label": "Romance and companion manager",
+        "description": "Inspect and edit companion dating, partnered status, breakup locks, double-dating limits, kiss versions, and approval.",
+        "entry": "frontend/romance/index.html",
+        "presentation": {
+          "mode": "panel",
+          "size": "large"
+        },
+        "bindings": {
+          "romance.inspect": {
+            "type": "query",
+            "query": "romance-inspect"
+          },
+          "romance.dating": {
+            "type": "command",
+            "action": "romance-dating"
+          },
+          "romance.partnered": {
+            "type": "command",
+            "action": "romance-partnered"
+          },
+          "romance.clearLocks": {
+            "type": "command",
+            "action": "romance-clear-locks"
+          },
+          "romance.unlockDoubleDating": {
+            "type": "command",
+            "action": "romance-unlock-double-dating"
+          },
+          "romance.stable": {
+            "type": "command",
+            "action": "romance-stable"
+          },
+          "romance.halsinSecondary": {
+            "type": "command",
+            "action": "romance-halsin-secondary"
+          },
+          "romance.halsinFlirt": {
+            "type": "command",
+            "action": "romance-halsin-flirt"
+          },
+          "romance.kiss": {
+            "type": "command",
+            "action": "romance-kiss"
+          },
+          "romance.approval": {
+            "type": "command",
+            "action": "romance-approval"
+          }
+        }
+      },
+      {
+        "id": "resources",
+        "kind": "web-inline",
+        "groupId": "build",
+        "label": "Action resources",
+        "description": "Add charges or make class, Warlock/Shadow (up to Level 9), and Patch 8 subclass resources unlimited for any party member.",
+        "entry": "frontend/resources/index.html",
+        "presentation": {
+          "mode": "panel",
+          "size": "large"
+        },
+        "bindings": {
+          "resource.add": {
+            "type": "command",
+            "action": "resource-add"
+          },
+          "resource.unlimited": {
+            "type": "command",
+            "action": "resource-unlimited"
+          }
+        }
+      },
+      {
+        "id": "passives",
+        "kind": "web-inline",
+        "groupId": "build",
+        "label": "Passives and feats",
+        "description": "Search official feats, fighting styles, Honour Mode legendary passives, and character passives for any party member.",
+        "entry": "frontend/passives/index.html",
+        "presentation": {
+          "mode": "panel",
+          "size": "large"
+        },
+        "bindings": {
+          "passive.add": {
+            "type": "command",
+            "action": "passive-add"
+          },
+          "passive.remove": {
+            "type": "command",
+            "action": "passive-remove"
+          }
+        }
+      },
+      {
+        "id": "effects",
+        "kind": "web-inline",
+        "groupId": "build",
+        "label": "Character effects",
+        "description": "Switch combat, Patch 8 spell, Honour Mode spell, Shar plaque, weapon, dice, and temporary effects for the leader, any companion, or the whole party.",
+        "entry": "frontend/effects/index.html",
+        "presentation": {
+          "mode": "panel",
+          "size": "large"
+        },
+        "bindings": {
+          "effect.set": {
+            "type": "command",
+            "action": "effect-set"
+          }
+        }
+      },
+      {
+        "id": "items",
+        "kind": "web-inline",
+        "groupId": "inventory",
+        "label": "Item spawner",
+        "description": "Search items or spawn custom template UUID batches directly into your inventory.",
+        "entry": "frontend/items/index.html",
+        "presentation": {
+          "mode": "panel",
+          "size": "large"
+        },
+        "bindings": {
+          "item.add": {
+            "type": "command",
+            "action": "item-add"
+          }
+        }
+      },
+      {
+        "id": "console",
+        "kind": "web-inline",
+        "groupId": "console",
+        "label": "Advanced console and save rescue",
+        "description": "Execute custom spells, boosts, statuses, weapon statuses, passives, flags, or tags, rescue Honour Mode story flags, and trigger background inspiration goals.",
+        "entry": "frontend/console/index.html",
+        "presentation": {
+          "mode": "panel",
+          "size": "large"
+        },
+        "bindings": {
+          "console.exec": {
+            "type": "command",
+            "action": "console-exec"
+          },
+          "console.inspectRescue": {
+            "type": "query",
+            "query": "console-inspect-rescue"
+          },
+          "console.rescueJaheira": {
+            "type": "command",
+            "action": "console-rescue-jaheira"
+          },
+          "console.shadowheartFlag": {
+            "type": "command",
+            "action": "console-shadowheart-flag"
+          },
+          "console.backgroundGoal": {
+            "type": "command",
+            "action": "console-background-goal"
+          }
+        }
+      }
+    ],
+    "hosted": {
+      "schemaVersion": 1,
+      "groups": [
+        {
+          "id": "rewards",
+          "label": "Rewards",
+          "widgets": [
+            {
+              "id": "add-gold",
+              "kind": "number",
+              "label": "Add Gold",
+              "valueType": "integer",
+              "constraints": {
+                "minimum": 1,
+                "maximum": 999999,
+                "step": 1
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Add",
+                "defaultValue": 1000
+              },
+              "write": {
+                "action": "add-gold",
+                "valueParameter": "value"
+              },
+              "description": "Adds gold to the party leader's inventory.",
+              "tags": [
+                {
+                  "id": "rewards",
+                  "label": "Rewards"
+                }
+              ]
+            },
+            {
+              "id": "add-experience",
+              "kind": "number",
+              "label": "Add Experience",
+              "valueType": "integer",
+              "constraints": {
+                "minimum": 1,
+                "maximum": 1000000,
+                "step": 1
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Add",
+                "defaultValue": 1000
+              },
+              "write": {
+                "action": "add-experience",
+                "valueParameter": "value"
+              },
+              "description": "Gives the party experience points.",
+              "tags": [
+                {
+                  "id": "rewards",
+                  "label": "Rewards"
+                }
+              ]
+            },
+            {
+              "id": "add-inspiration",
+              "kind": "action",
+              "label": "Add Inspiration Point",
+              "presentation": {
+                "buttonLabel": "Add"
+              },
+              "action": {
+                "runnable": "add-inspiration"
+              },
+              "description": "Gives the party leader one inspiration point.",
+              "tags": [
+                {
+                  "id": "rewards",
+                  "label": "Rewards"
+                }
+              ]
+            },
+            {
+              "id": "add-tadpole",
+              "kind": "action",
+              "label": "Add Tadpole",
+              "presentation": {
+                "buttonLabel": "Add"
+              },
+              "action": {
+                "runnable": "add-tadpole"
+              },
+              "description": "Gives the party leader one tadpole.",
+              "tags": [
+                {
+                  "id": "rewards",
+                  "label": "Rewards"
+                }
+              ]
+            },
+            {
+              "id": "bonus-combat-xp",
+              "kind": "number",
+              "label": "Bonus Combat XP",
+              "valueType": "integer",
+              "constraints": {
+                "minimum": 0,
+                "maximum": 999999,
+                "step": 1
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Set",
+                "defaultValue": 1000
+              },
+              "write": {
+                "action": "bonus-combat-xp-set",
+                "valueParameter": "value"
+              },
+              "description": "Adds bonus experience on every combat XP gain. Set 0 to disable.",
+              "tags": [
+                {
+                  "id": "rewards",
+                  "label": "Rewards"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "party",
+          "label": "Party",
+          "widgets": [
+            {
+              "id": "restore-party",
+              "kind": "action",
+              "label": "Restore Party",
+              "presentation": {
+                "buttonLabel": "Restore"
+              },
+              "action": {
+                "runnable": "restore-party"
+              },
+              "description": "Restores the party's health and resources.",
+              "tags": [
+                {
+                  "id": "party",
+                  "label": "Party"
+                }
+              ]
+            },
+            {
+              "id": "reset-cooldowns",
+              "kind": "action",
+              "label": "Reset Cooldowns",
+              "presentation": {
+                "buttonLabel": "Reset"
+              },
+              "action": {
+                "runnable": "reset-cooldowns"
+              },
+              "description": "Resets the party leader's ability cooldowns.",
+              "tags": [
+                {
+                  "id": "party",
+                  "label": "Party"
+                }
+              ]
+            },
+            {
+              "id": "restore-action-points",
+              "kind": "action",
+              "label": "Restore Action Points",
+              "presentation": {
+                "buttonLabel": "Restore"
+              },
+              "action": {
+                "runnable": "restore-action-points"
+              },
+              "description": "Gives the party leader ten action points.",
+              "tags": [
+                {
+                  "id": "party",
+                  "label": "Party"
+                }
+              ]
+            },
+            {
+              "id": "respec",
+              "kind": "action",
+              "label": "Respec Character",
+              "presentation": {
+                "buttonLabel": "Respec"
+              },
+              "action": {
+                "runnable": "respec"
+              },
+              "description": "Opens a respec for the party leader.",
+              "tags": [
+                {
+                  "id": "party",
+                  "label": "Party"
+                }
+              ]
+            },
+            {
+              "id": "party-limit",
+              "kind": "number",
+              "label": "Party Size Limit",
+              "valueType": "integer",
+              "constraints": {
+                "minimum": 1,
+                "maximum": 50,
+                "step": 1
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Set",
+                "defaultValue": 20
+              },
+              "write": {
+                "action": "party-limit",
+                "valueParameter": "value"
+              },
+              "description": "First dismiss a party member, then you can add up to this many.",
+              "tags": [
+                {
+                  "id": "party",
+                  "label": "Party"
+                }
+              ]
+            },
+            {
+              "id": "rescue-party",
+              "kind": "action",
+              "label": "Rescue Party Save State",
+              "presentation": {
+                "buttonLabel": "Rescue"
+              },
+              "action": {
+                "runnable": "rescue-party"
+              },
+              "description": "Restores combat join flags, aligns party factions, and clears negative statuses and splatters for all active party members.",
+              "tags": [
+                {
+                  "id": "party",
+                  "label": "Party"
+                }
+              ]
+            },
+            {
+              "id": "long-rest",
+              "kind": "action",
+              "label": "Trigger Long Rest",
+              "presentation": {
+                "buttonLabel": "Rest"
+              },
+              "action": {
+                "runnable": "long-rest"
+              },
+              "description": "Starts a full camp long rest from anywhere.",
+              "tags": [
+                {
+                  "id": "party",
+                  "label": "Party"
+                }
+              ]
+            },
+            {
+              "id": "short-rest",
+              "kind": "action",
+              "label": "Instant Short Rest",
+              "presentation": {
+                "buttonLabel": "Rest"
+              },
+              "action": {
+                "runnable": "short-rest"
+              },
+              "description": "Applies an immediate short rest to the party.",
+              "tags": [
+                {
+                  "id": "party",
+                  "label": "Party"
+                }
+              ]
+            },
+            {
+              "id": "magic-mirror",
+              "kind": "action",
+              "label": "Open Magic Mirror",
+              "presentation": {
+                "buttonLabel": "Open"
+              },
+              "action": {
+                "runnable": "magic-mirror"
+              },
+              "description": "Opens appearance customization for the party leader.",
+              "tags": [
+                {
+                  "id": "party",
+                  "label": "Party"
+                }
+              ]
+            },
+            {
+              "id": "hirelings",
+              "kind": "action",
+              "label": "Open Hireling Recruitment",
+              "presentation": {
+                "buttonLabel": "Open"
+              },
+              "action": {
+                "runnable": "hirelings"
+              },
+              "description": "Opens the hireling recruitment window.",
+              "tags": [
+                {
+                  "id": "party",
+                  "label": "Party"
+                }
+              ]
+            },
+            {
+              "id": "clear-crimes",
+              "kind": "action",
+              "label": "Clear All Crimes",
+              "presentation": {
+                "buttonLabel": "Clear"
+              },
+              "action": {
+                "runnable": "clear-crimes"
+              },
+              "description": "Clears active crime witnesses and bounties for the party leader.",
+              "tags": [
+                {
+                  "id": "party",
+                  "label": "Party"
+                }
+              ]
+            },
+            {
+              "id": "stop-dialog",
+              "kind": "action",
+              "label": "Force Stop Stuck Dialogue",
+              "presentation": {
+                "buttonLabel": "Stop"
+              },
+              "action": {
+                "runnable": "stop-dialog"
+              },
+              "description": "Safely exits a frozen or stuck dialogue scene.",
+              "tags": [
+                {
+                  "id": "party",
+                  "label": "Party"
+                }
+              ]
+            },
+            {
+              "id": "party-invuln",
+              "kind": "toggle",
+              "label": "Party Invulnerability",
+              "write": {
+                "enableAction": "party-invuln-on",
+                "disableAction": "party-invuln-off"
+              },
+              "description": "Grants damage and spell immunity to active party members without affecting enemies.",
+              "tags": [
+                {
+                  "id": "party",
+                  "label": "Party"
+                }
+              ]
+            },
+            {
+              "id": "party-safe-move",
+              "kind": "toggle",
+              "label": "Party Unlimited Movement",
+              "write": {
+                "enableAction": "party-safe-move-on",
+                "disableAction": "party-safe-move-off"
+              },
+              "description": "Prevents movement consumption and ignores difficult terrain and fall damage for active party members only.",
+              "tags": [
+                {
+                  "id": "movement",
+                  "label": "Movement"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "attributes",
+          "label": "Character Attributes",
+          "widgets": [
+            {
+              "id": "attr-target",
+              "kind": "select",
+              "label": "Target Character",
+              "valueType": "string",
+              "options": [
+                {
+                  "label": "Party Leader",
+                  "value": "player"
+                },
+                {
+                  "label": "Shadowheart",
+                  "value": "shadowheart"
+                },
+                {
+                  "label": "Astarion",
+                  "value": "astarion"
+                },
+                {
+                  "label": "Gale",
+                  "value": "gale"
+                },
+                {
+                  "label": "Karlach",
+                  "value": "karlach"
+                },
+                {
+                  "label": "Lae'zel",
+                  "value": "laezel"
+                },
+                {
+                  "label": "Wyll",
+                  "value": "wyll"
+                },
+                {
+                  "label": "Halsin",
+                  "value": "halsin"
+                },
+                {
+                  "label": "Minthara",
+                  "value": "minthara"
+                },
+                {
+                  "label": "Minsc",
+                  "value": "minsc"
+                },
+                {
+                  "label": "Jaheira",
+                  "value": "jaheira"
+                }
+              ],
+              "write": {
+                "action": "attr-target-set",
+                "valueParameter": "value"
+              },
+              "description": "Selects which character receives the six ability score overrides below.",
+              "tags": [
+                {
+                  "id": "party",
+                  "label": "Party"
+                }
+              ]
+            },
+            {
+              "id": "set-strength",
+              "kind": "number",
+              "label": "Set Strength",
+              "valueType": "integer",
+              "constraints": {
+                "minimum": 0,
+                "maximum": 30,
+                "step": 1
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Set",
+                "defaultValue": 20
+              },
+              "write": {
+                "action": "set-strength",
+                "valueParameter": "value"
+              },
+              "description": "Sets Strength minimum override (1-30). Set 0 to restore default.",
+              "tags": [
+                {
+                  "id": "party",
+                  "label": "Party"
+                }
+              ]
+            },
+            {
+              "id": "set-dexterity",
+              "kind": "number",
+              "label": "Set Dexterity",
+              "valueType": "integer",
+              "constraints": {
+                "minimum": 0,
+                "maximum": 30,
+                "step": 1
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Set",
+                "defaultValue": 20
+              },
+              "write": {
+                "action": "set-dexterity",
+                "valueParameter": "value"
+              },
+              "description": "Sets Dexterity minimum override (1-30). Set 0 to restore default.",
+              "tags": [
+                {
+                  "id": "party",
+                  "label": "Party"
+                }
+              ]
+            },
+            {
+              "id": "set-constitution",
+              "kind": "number",
+              "label": "Set Constitution",
+              "valueType": "integer",
+              "constraints": {
+                "minimum": 0,
+                "maximum": 30,
+                "step": 1
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Set",
+                "defaultValue": 20
+              },
+              "write": {
+                "action": "set-constitution",
+                "valueParameter": "value"
+              },
+              "description": "Sets Constitution minimum override (1-30). Set 0 to restore default.",
+              "tags": [
+                {
+                  "id": "party",
+                  "label": "Party"
+                }
+              ]
+            },
+            {
+              "id": "set-intelligence",
+              "kind": "number",
+              "label": "Set Intelligence",
+              "valueType": "integer",
+              "constraints": {
+                "minimum": 0,
+                "maximum": 30,
+                "step": 1
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Set",
+                "defaultValue": 20
+              },
+              "write": {
+                "action": "set-intelligence",
+                "valueParameter": "value"
+              },
+              "description": "Sets Intelligence minimum override (1-30). Set 0 to restore default.",
+              "tags": [
+                {
+                  "id": "party",
+                  "label": "Party"
+                }
+              ]
+            },
+            {
+              "id": "set-wisdom",
+              "kind": "number",
+              "label": "Set Wisdom",
+              "valueType": "integer",
+              "constraints": {
+                "minimum": 0,
+                "maximum": 30,
+                "step": 1
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Set",
+                "defaultValue": 20
+              },
+              "write": {
+                "action": "set-wisdom",
+                "valueParameter": "value"
+              },
+              "description": "Sets Wisdom minimum override (1-30). Set 0 to restore default.",
+              "tags": [
+                {
+                  "id": "party",
+                  "label": "Party"
+                }
+              ]
+            },
+            {
+              "id": "set-charisma",
+              "kind": "number",
+              "label": "Set Charisma",
+              "valueType": "integer",
+              "constraints": {
+                "minimum": 0,
+                "maximum": 30,
+                "step": 1
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Set",
+                "defaultValue": 20
+              },
+              "write": {
+                "action": "set-charisma",
+                "valueParameter": "value"
+              },
+              "description": "Sets Charisma minimum override (1-30). Set 0 to restore default.",
+              "tags": [
+                {
+                  "id": "party",
+                  "label": "Party"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dice",
+          "label": "Smart Dice",
+          "widgets": [
+            {
+              "id": "dice-roll-override",
+              "kind": "select",
+              "label": "Active Roll Override",
+              "valueType": "string",
+              "options": [
+                {
+                  "label": "Off",
+                  "value": "off"
+                },
+                {
+                  "label": "Always 20",
+                  "value": "20"
+                },
+                {
+                  "label": "Always 30",
+                  "value": "30"
+                },
+                {
+                  "label": "Always 40",
+                  "value": "40"
+                },
+                {
+                  "label": "Always Critical Fail",
+                  "value": "crit_fail"
+                }
+              ],
+              "write": {
+                "action": "dice-override-set",
+                "valueParameter": "value"
+              },
+              "description": "Overrides active dice roll results directly on screen.",
+              "tags": [
+                {
+                  "id": "dice",
+                  "label": "Dice"
+                }
+              ]
+            },
+            {
+              "id": "anti-crit-fail",
+              "kind": "toggle",
+              "label": "No Critical Misses (Min Roll 2)",
+              "write": {
+                "enableAction": "anti-crit-fail-on",
+                "disableAction": "anti-crit-fail-off"
+              },
+              "description": "Prevents natural 1 rolls on ability checks, skill checks, saving throws, and attack rolls.",
+              "tags": [
+                {
+                  "id": "dice",
+                  "label": "Dice"
+                }
+              ]
+            },
+            {
+              "id": "dialogue-nat20",
+              "kind": "toggle",
+              "label": "Dialogue and Skill Nat 20",
+              "write": {
+                "enableAction": "dialogue-nat20-on",
+                "disableAction": "dialogue-nat20-off"
+              },
+              "description": "Sets ability and skill checks to natural 20 while keeping combat attacks untouched.",
+              "tags": [
+                {
+                  "id": "dice",
+                  "label": "Dice"
+                }
+              ]
+            },
+            {
+              "id": "saving-throw-nat20",
+              "kind": "toggle",
+              "label": "Guaranteed Saving Throws",
+              "write": {
+                "enableAction": "saving-throw-nat20-on",
+                "disableAction": "saving-throw-nat20-off"
+              },
+              "description": "Sets saving throw rolls to natural 20 for the party leader.",
+              "tags": [
+                {
+                  "id": "dice",
+                  "label": "Dice"
+                }
+              ]
+            },
+            {
+              "id": "guaranteed-crits",
+              "kind": "toggle",
+              "label": "Guaranteed Critical Hits",
+              "write": {
+                "enableAction": "guaranteed-crits-on",
+                "disableAction": "guaranteed-crits-off"
+              },
+              "description": "Turns every attack roll by the party leader into a critical hit.",
+              "tags": [
+                {
+                  "id": "dice",
+                  "label": "Dice"
+                }
+              ]
+            },
+            {
+              "id": "custom-dice-floor",
+              "kind": "number",
+              "label": "Custom Ability & Skill Floor",
+              "valueType": "integer",
+              "constraints": {
+                "minimum": 0,
+                "maximum": 20,
+                "step": 1
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Apply",
+                "defaultValue": 15
+              },
+              "write": {
+                "action": "custom-dice-floor",
+                "valueParameter": "value"
+              },
+              "description": "Sets a custom minimum roll (1-20) for ability and skill checks. Set 0 to disable.",
+              "tags": [
+                {
+                  "id": "dice",
+                  "label": "Dice"
+                }
+              ]
+            },
+            {
+              "id": "guaranteed-spell-dc",
+              "kind": "toggle",
+              "label": "Guaranteed Spell Save DC & Rolls (+100)",
+              "write": {
+                "enableAction": "guaranteed-spell-dc-on",
+                "disableAction": "guaranteed-spell-dc-off"
+              },
+              "description": "Grants +100 Spell Save DC and +100 roll bonus to attacks, ability checks, skill checks, and saving throws.",
+              "tags": [
+                {
+                  "id": "dice",
+                  "label": "Dice"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "movement",
+          "label": "Movement and carrying",
+          "widgets": [
+            {
+              "id": "jump-distance",
+              "kind": "select",
+              "label": "Jump Distance",
+              "valueType": "string",
+              "options": [
+                {
+                  "label": "1x",
+                  "value": "1"
+                },
+                {
+                  "label": "5x",
+                  "value": "5"
+                },
+                {
+                  "label": "20x",
+                  "value": "20"
+                },
+                {
+                  "label": "1000x",
+                  "value": "1000"
+                }
+              ],
+              "write": {
+                "action": "jump-distance-set",
+                "valueParameter": "value"
+              },
+              "description": "Multiplies how far the party leader can jump.",
+              "tags": [
+                {
+                  "id": "movement",
+                  "label": "Movement"
+                }
+              ]
+            },
+            {
+              "id": "no-fall-damage",
+              "kind": "toggle",
+              "label": "No Fall Damage",
+              "write": {
+                "enableAction": "no-fall-damage-on",
+                "disableAction": "no-fall-damage-off"
+              },
+              "tags": [
+                {
+                  "id": "movement",
+                  "label": "Movement"
+                }
+              ]
+            },
+            {
+              "id": "extra-movement",
+              "kind": "number",
+              "label": "Extra Movement",
+              "valueType": "integer",
+              "constraints": {
+                "minimum": 0,
+                "maximum": 20000,
+                "step": 1
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Apply",
+                "defaultValue": 500
+              },
+              "write": {
+                "action": "extra-movement",
+                "valueParameter": "value"
+              },
+              "description": "Adds movement distance for the party leader. 0 removes the bonus.",
+              "tags": [
+                {
+                  "id": "movement",
+                  "label": "Movement"
+                }
+              ]
+            },
+            {
+              "id": "carry-capacity",
+              "kind": "toggle",
+              "label": "Increase Carry Capacity",
+              "write": {
+                "enableAction": "carry-capacity-on",
+                "disableAction": "carry-capacity-off"
+              },
+              "description": "Multiplies the party leader's carry capacity by 1000.",
+              "tags": [
+                {
+                  "id": "inventory",
+                  "label": "Inventory"
+                }
+              ]
+            },
+            {
+              "id": "transform",
+              "kind": "select",
+              "label": "Transform Into",
+              "valueType": "string",
+              "options": [
+                {
+                  "label": "Normal",
+                  "value": "none"
+                },
+                {
+                  "label": "Arcane Automaton",
+                  "value": "0a92990c-addc-4e52-80f3-8ef926ca7960"
+                },
+                {
+                  "label": "Alioramus Dinosaur",
+                  "value": "47a6ceac-0788-4a51-a96e-3eabf7c11768"
+                },
+                {
+                  "label": "Sceleritas Fel (Butler)",
+                  "value": "8263edbc-154b-4c2c-aa23-125c590cce6c"
+                },
+                {
+                  "label": "Spectator",
+                  "value": "319efbbe-f9f3-4584-804e-3e17d47d1136"
+                },
+                {
+                  "label": "Fey Dryad",
+                  "value": "07d79901-9cb9-41e7-a289-e8b38432d24e"
+                },
+                {
+                  "label": "Red Dragon",
+                  "value": "3aeaed52-befb-4978-bb8b-b88314a16af5"
+                },
+                {
+                  "label": "Skeletal Dragon",
+                  "value": "c5cb9126-7654-4539-b141-a22063277c93"
+                },
+                {
+                  "label": "Dame Aylin (Nightsong)",
+                  "value": "195f1804-e883-45ec-8586-1ad6820672f7"
+                },
+                {
+                  "label": "Mystra",
+                  "value": "a8240a68-1d48-4391-a878-765bcb1390e0"
+                },
+                {
+                  "label": "True Soul Nere",
+                  "value": "339f59a2-8c01-4834-a8d7-5a80fb50c972"
+                },
+                {
+                  "label": "Ansur (Spectral Dragon)",
+                  "value": "dc2cbb9b-d6d6-438b-8fad-cb6fb1b2f87e"
+                },
+                {
+                  "label": "Shadow Mastiff",
+                  "value": "1dec67df-4ff5-4369-a8eb-5b2f786cb19a"
+                },
+                {
+                  "label": "Viconia (Dream Form)",
+                  "value": "e3b5c786-71f1-485f-a1d0-55e42cd33261"
+                },
+                {
+                  "label": "Viconia (Unhooded)",
+                  "value": "f96c7ea3-740e-40df-bbcc-d1d65e43dfa5"
+                },
+                {
+                  "label": "Tiefling Vampire Spawn",
+                  "value": "4032b967-ac05-4dc4-ab75-429774e1f614"
+                },
+                {
+                  "label": "Gale (God of Ambition)",
+                  "value": "458fa72d-10e7-46bd-896b-0bb60e71bb29"
+                },
+                {
+                  "label": "Haarlep (Female Form)",
+                  "value": "14ac9a0f-02ab-422f-b848-069c717d4203"
+                },
+                {
+                  "label": "Haarlep (Unclothed Form)",
+                  "value": "ce83b623-fb0e-46c9-9d0d-d84907228df3"
+                },
+                {
+                  "label": "Wyll (Cambion Form)",
+                  "value": "2fbd583e-0507-41c7-be06-15b1f77797d8"
+                },
+                {
+                  "label": "Wyll (Cambion Unarmored)",
+                  "value": "080a7d08-11a3-4a07-973e-0c48c1bcacca"
+                },
+                {
+                  "label": "Wyll (Human Form)",
+                  "value": "303f8bbc-0a71-4c85-a82f-6be9b92b8336"
+                },
+                {
+                  "label": "Radiant Nightsong",
+                  "value": "f67ff967-753a-41ed-927b-7447fdccffb2"
+                },
+                {
+                  "label": "Last Dark Justiciar",
+                  "value": "6a23cdcd-f10b-4e5f-b222-b23a12a57f24"
+                },
+                {
+                  "label": "Mizora (Cambion)",
+                  "value": "05705023-c3c0-40b3-a6ed-f210e8136c1e"
+                },
+                {
+                  "label": "Dribbles the Clown",
+                  "value": "0fa52982-b0b8-42ea-88ec-575602e18f6c"
+                },
+                {
+                  "label": "Vlaakith",
+                  "value": "8bdc382b-a31e-4c1c-8987-656ceb333f05"
+                },
+                {
+                  "label": "Werewolf",
+                  "value": "e117f546-d817-42cb-a6b7-b9eecd3598e4"
+                },
+                {
+                  "label": "Slayer Form",
+                  "value": "f44ca723-5912-4634-93ad-ec5ae178fa1d"
+                },
+                {
+                  "label": "Mind Flayer",
+                  "value": "89e84eea-13f8-4a3e-a7a7-2280b8e0d0a7"
+                }
+              ],
+              "write": {
+                "action": "transform-set",
+                "valueParameter": "value"
+              },
+              "description": "Turns the party leader into another creature. Choose Normal to go back.",
+              "tags": [
+                {
+                  "id": "transformation",
+                  "label": "Transformation"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "world",
+          "label": "World",
+          "widgets": [
+            {
+              "id": "game-speed",
+              "kind": "select",
+              "label": "Game Speed",
+              "valueType": "string",
+              "options": [
+                {
+                  "label": "1x",
+                  "value": "1x"
+                },
+                {
+                  "label": "2x",
+                  "value": "2x"
+                },
+                {
+                  "label": "3x",
+                  "value": "3x"
+                },
+                {
+                  "label": "4x",
+                  "value": "4x"
+                }
+              ],
+              "write": {
+                "action": "game-speed-set",
+                "valueParameter": "value"
+              },
+              "description": "Multiplies overall game simulation and movement speed.",
+              "tags": [
+                {
+                  "id": "world",
+                  "label": "World"
+                }
+              ]
+            },
+            {
+              "id": "fog-of-war",
+              "kind": "toggle",
+              "label": "Fog of War",
+              "write": {
+                "enableAction": "fog-of-war-on",
+                "disableAction": "fog-of-war-off"
+              },
+              "description": "Switches the game's fog-of-war rendering.",
+              "tags": [
+                {
+                  "id": "world",
+                  "label": "World"
+                }
+              ]
+            },
+            {
+              "id": "mute-banter",
+              "kind": "toggle",
+              "label": "Mute Party Banter",
+              "write": {
+                "enableAction": "mute-banter-on",
+                "disableAction": "mute-banter-off"
+              },
+              "description": "Silences ambient party exploration voice barks for all active party members.",
+              "tags": [
+                {
+                  "id": "world",
+                  "label": "World"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "romance",
+          "label": "Romance and Companions",
+          "widgets": [
+            {
+              "id": "approval-modifier",
+              "kind": "select",
+              "label": "Companion Approval Modifier",
+              "valueType": "string",
+              "options": [
+                {
+                  "label": "Off",
+                  "value": "off"
+                },
+                {
+                  "label": "No Negative Approval",
+                  "value": "no_negative"
+                },
+                {
+                  "label": "Small Approval Bonus (+10)",
+                  "value": "small_bonus"
+                },
+                {
+                  "label": "Super Approval Bonus (+100)",
+                  "value": "super_bonus"
+                }
+              ],
+              "write": {
+                "action": "approval-modifier-set",
+                "valueParameter": "value"
+              },
+              "description": "Blocks disapproval or amplifies companion approval changes during dialogue.",
+              "tags": [
+                {
+                  "id": "party",
+                  "label": "Party"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "build",
+          "label": "Build, Patch 8 and Spells",
+          "widgets": []
+        },
+        {
+          "id": "inventory",
+          "label": "Inventory and Spawner",
+          "widgets": []
+        },
+        {
+          "id": "console",
+          "label": "Advanced Console and Save Rescue",
+          "widgets": []
+        }
+      ]
+    }
+  },
+  "accessPolicy": "free",
+  "visibility": "public",
+  "discovery": "listed",
+  "required": false
+}

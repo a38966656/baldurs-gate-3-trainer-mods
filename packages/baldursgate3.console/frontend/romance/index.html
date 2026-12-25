@@ -1,0 +1,220 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Romance Manager</title>
+<style>
+  .rom-row { display: flex; flex-direction: column; gap: 8px; }
+  .rom-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .rom-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+</style>
+</head><body class="hm-surface">
+<main class="hm-stack">
+  <section class="hm-card hm-stack-sm">
+    <div class="hm-toolbar">
+      <strong id="t-global" class="hm-heading-sm">Global Romance Rules</strong>
+      <button id="btn-refresh" class="hm-button hm-button-secondary hm-button-sm" type="button">Inspect Live Status</button>
+    </div>
+    <div id="global-badges" class="rom-badges"></div>
+    <div class="hm-cluster">
+      <button id="btn-unlock-dd" class="hm-button hm-button-primary hm-button-sm" type="button">Unlock 2-Partner Limit</button>
+      <button id="btn-clear-all" class="hm-button hm-button-secondary hm-button-sm" type="button">Clear All Breakup Locks</button>
+      <button id="btn-stable-on" class="hm-button hm-button-ghost hm-button-sm" type="button">Set Stable Relationship</button>
+      <button id="btn-stable-off" class="hm-button hm-button-ghost hm-button-sm" type="button">Clear Stable Relationship</button>
+    </div>
+    <div class="hm-field-grid">
+      <label class="hm-field"><span id="t-kiss">Kiss Animation</span>
+        <select id="sel-kiss" class="hm-select">
+          <option id="opt-kiss-a" value="A">Version A</option>
+          <option id="opt-kiss-b" value="B">Version B</option>
+          <option id="opt-kiss-c" value="C">Version C</option>
+          <option id="opt-kiss-d" value="D">Version D</option>
+        </select>
+      </label>
+      <div class="hm-field"><span id="t-kiss-act">&nbsp;</span>
+        <button id="btn-kiss" class="hm-button hm-button-secondary" type="button">Apply Kiss Version</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="hm-card hm-stack-sm">
+    <div class="hm-toolbar">
+      <strong id="t-companions" class="hm-heading-sm">Companions (10)</strong>
+      <label class="hm-field" style="--hm-field-min:140px"><span id="t-appr-lbl">Approval Delta</span>
+        <input id="inp-approval" class="hm-input" type="number" min="-100" max="100" step="5" value="100">
+      </label>
+    </div>
+    <div id="comp-list" class="hm-stack-sm"></div>
+  </section>
+
+  <div id="status" class="hm-description" role="status" aria-live="polite"></div>
+</main>
+<script type="module">
+import { connectLocalized, el, node, fmt, failureText } from "./common.js";
+
+const ROMANCE_KEYS = ["shadowheart", "astarion", "gale", "karlach", "laezel", "wyll", "halsin", "minthara"];
+const EXTRA_KEYS = ["minsc", "jaheira"];
+let snap = { available: false, doubleDating: false, stableRelationship: false, companions: [] };
+let busy = false;
+let customStatus = "";
+
+const conn = connectLocalized(
+  state => {
+    if (state === "active") refreshStatus();
+    render();
+  },
+  () => render()
+);
+
+function t(k, fb) { return (conn.text && conn.text[k]) || fb || k; }
+function setStatus(msg) { customStatus = msg; el("status").textContent = msg; }
+
+async function runCmd(alias, args, doneMsg) {
+  if (conn.state !== "active" || busy) return;
+  busy = true; render();
+  try {
+    await conn.sdk.commands.execute(alias, args || {});
+    setStatus(doneMsg);
+    await refreshStatus(true);
+  } catch (err) {
+    setStatus(failureText(conn.text, doneMsg, err));
+  } finally {
+    busy = false; render();
+  }
+}
+
+async function refreshStatus(silent) {
+  if (conn.state !== "active") return;
+  try {
+    const res = await conn.sdk.queries.execute("romance.inspect", {});
+    if (res && typeof res === "object") snap = res;
+    if (!silent) setStatus(snap.available ? t("statusLoaded", "Live romance state loaded.") : t("statusNoSave", "Load a saved game to inspect live romance flags."));
+  } catch (err) {
+    if (!silent) setStatus(failureText(conn.text, t("btnRefresh", "Inspect"), err));
+  }
+  render();
+}
+
+function render() {
+  const ready = conn.state === "active" && !busy;
+  el("t-global").textContent = t("globalTitle", "Global Romance Rules");
+  el("t-companions").textContent = t("companionsTitle", "Companions (10)");
+  el("t-kiss").textContent = t("kissLabel", "Kiss Animation");
+  el("opt-kiss-a").textContent = t("kissA", "Version A");
+  el("opt-kiss-b").textContent = t("kissB", "Version B");
+  el("opt-kiss-c").textContent = t("kissC", "Version C");
+  el("opt-kiss-d").textContent = t("kissD", "Version D");
+  el("t-appr-lbl").textContent = t("approvalDelta", "Approval Delta");
+  el("btn-refresh").textContent = t("btnRefresh", "Inspect Live Status");
+  el("btn-unlock-dd").textContent = t("btnUnlockDD", "Unlock 2-Partner Dating Limit");
+  el("btn-clear-all").textContent = t("btnClearAll", "Clear All Breakup Locks & Conflicts");
+  el("btn-stable-on").textContent = t("btnStableOn", "Set Stable Relationship");
+  el("btn-stable-off").textContent = t("btnStableOff", "Clear Stable Relationship");
+  el("btn-kiss").textContent = t("btnKiss", "Apply Kiss Version");
+  if (!customStatus) el("status").textContent = t("statusWaiting", "Waiting for game...");
+
+  for (const id of ["btn-refresh", "btn-unlock-dd", "btn-clear-all", "btn-stable-on", "btn-stable-off", "btn-kiss"]) {
+    el(id).disabled = !ready;
+  }
+
+  const gb = el("global-badges");
+  gb.replaceChildren();
+  if (snap.available) {
+    gb.append(
+      node("span", "hm-badge", snap.doubleDating ? t("ddLocked", "DoubleDating: Locked") : t("ddOpen", "DoubleDating: Unlocked")),
+      node("span", "hm-badge", snap.stableRelationship ? t("stableYes", "Stable: Yes") : t("stableNo", "Stable: No"))
+    );
+  } else {
+    gb.append(node("span", "hm-meta", t("statusNoSave", "Load a saved game to inspect live romance flags.")));
+  }
+
+  const byKey = {};
+  for (const c of (snap.companions || [])) byKey[c.key] = c;
+
+  const list = el("comp-list");
+  list.replaceChildren();
+
+  const renderApprovalBtn = (actions, key, cname) => {
+    const b = node("button", "hm-button hm-button-sm hm-button-ghost", t("actApproval", "Apply Approval"));
+    b.type = "button";
+    b.disabled = !ready;
+    b.addEventListener("click", () => {
+      const delta = Number(el("inp-approval").value);
+      if (!Number.isInteger(delta) || delta < -100 || delta > 100) return;
+      runCmd("romance.approval", { companion: key, delta }, fmt(t("msgApproval", "Adjusted approval for {name} ({delta})."), { name: cname, delta }));
+    });
+    actions.append(b);
+  };
+
+  for (const key of ROMANCE_KEYS) {
+    const info = byKey[key] || { key, hasDating: key !== "halsin", hasSecondary: key === "halsin", dating: false, partnered: false, secondary: false, locked: false };
+    const cname = t("c_" + key, key);
+    const card = node("div", "hm-card rom-row");
+    const head = node("div", "rom-head");
+    head.append(node("strong", "hm-label", cname));
+    const badges = node("div", "rom-badges");
+    if (info.partnered) badges.append(node("span", "hm-badge", t("tagPartnered", "Partnered")));
+    if (info.secondary) badges.append(node("span", "hm-badge", t("tagSecondary", "Secondary Partner")));
+    if (info.dating) badges.append(node("span", "hm-badge", t("tagDating", "Dating")));
+    if (info.locked) badges.append(node("span", "hm-badge", t("tagLocked", "Locked")));
+    if (!info.partnered && !info.secondary && !info.dating && !info.locked) {
+      badges.append(node("span", "hm-meta", t("tagNeutral", "Neutral")));
+    }
+    head.append(badges);
+
+    const actions = node("div", "hm-cluster");
+    const mkBtn = (label, cls, fn) => {
+      const b = node("button", "hm-button hm-button-sm " + cls, label);
+      b.type = "button";
+      b.disabled = !ready;
+      b.addEventListener("click", fn);
+      actions.append(b);
+    };
+
+    if (info.hasDating) {
+      mkBtn(info.dating ? t("actEndDating", "End Dating") : t("actDating", "Start Dating"), "hm-button-secondary", () =>
+        runCmd("romance.dating", { companion: key, enabled: !info.dating }, fmt(t("msgUpdated", "Updated {name}."), { name: cname }))
+      );
+    }
+    mkBtn(t("actSwitchPartner", "Switch Partner"), "hm-button-primary", () =>
+      runCmd("romance.partnered", { companion: key, enabled: true, cleanSwitch: true }, fmt(t("msgPartnered", "Set partner: {name}."), { name: cname }))
+    );
+    mkBtn(info.partnered ? t("actEndPartner", "End Partner") : t("actAddPartner", "Add Partner"), "hm-button-secondary", () =>
+      runCmd("romance.partnered", { companion: key, enabled: !info.partnered, cleanSwitch: false }, fmt(t("msgUpdated", "Updated {name}."), { name: cname }))
+    );
+    if (info.hasSecondary) {
+      mkBtn(info.secondary ? t("actEndSec", "Clear Secondary") : t("actAddSec", "Set Secondary Partner"), "hm-button-secondary", () =>
+        runCmd("romance.halsinSecondary", { enabled: !info.secondary }, fmt(t("msgUpdated", "Updated {name}."), { name: cname }))
+      );
+      mkBtn(t("actFlirtPrep", "Set Act 1/2 Flirt"), "hm-button-ghost", () =>
+        runCmd("romance.halsinFlirt", {}, fmt(t("msgUpdated", "Updated {name}."), { name: cname }))
+      );
+    }
+    mkBtn(t("actRescue", "Rescue / Clear Locks"), "hm-button-ghost", () =>
+      runCmd("romance.clearLocks", { companion: key }, fmt(t("msgCleared", "Cleared locks for {name}."), { name: cname }))
+    );
+    renderApprovalBtn(actions, key, cname);
+    card.append(head, actions);
+    list.append(card);
+  }
+
+  for (const key of EXTRA_KEYS) {
+    const cname = t("c_" + key, key);
+    const card = node("div", "hm-card rom-row");
+    const head = node("div", "rom-head");
+    head.append(node("strong", "hm-label", cname));
+    head.append(node("span", "hm-meta", t("tagCompanionOnly", "Companion Approval")));
+    const actions = node("div", "hm-cluster");
+    renderApprovalBtn(actions, key, cname);
+    card.append(head, actions);
+    list.append(card);
+  }
+}
+
+el("btn-refresh").addEventListener("click", () => refreshStatus(false));
+el("btn-unlock-dd").addEventListener("click", () => runCmd("romance.unlockDoubleDating", {}, t("msgUnlockedDD", "Unlocked 2-partner dating limit.")));
+el("btn-clear-all").addEventListener("click", () => runCmd("romance.clearLocks", { companion: "all" }, t("msgClearedAll", "Cleared all breakup locks and conflict flags.")));
+el("btn-stable-on").addEventListener("click", () => runCmd("romance.stable", { enabled: true }, t("msgStableOn", "Marked relationship as stable.")));
+el("btn-stable-off").addEventListener("click", () => runCmd("romance.stable", { enabled: false }, t("msgStableOff", "Cleared stable relationship flag.")));
+el("btn-kiss").addEventListener("click", () => runCmd("romance.kiss", { version: el("sel-kiss").value }, t("msgKiss", "Updated kiss animation version.")));
+
+render();
+</script>
+</body></html>
