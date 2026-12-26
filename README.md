@@ -5,7 +5,8 @@ A lightweight, EV code-signed **Windows PC trainer and Patch 8 editor for Baldur
 Includes **Smart Dice** (auto Nat 20 on dialogue and skill checks without breaking combat), **Party-Only God Mode & Unlimited Movement** (enemies never get buffed), an **824-Item & Custom UUID Spawner**, **1,552 Searchable Feats & Passives**, **767 Patch 8 / Honour Mode Spells & Effects**, and a **Companion Romance & Approval Flags Editor**.
 
 - **Direct Standalone Download (EV-Signed ~370 KB):** [Download Baldur's Gate III Trainer.exe (Releases)](../../releases)
-- **Full Desktop App (Hexinton Mod):** https://www.hexinton.com
+- **Official Baldur's Gate 3 Mod Page (Hexinton Mod):** https://hexinton.com/mods/b6d3c39e-efb2-4071-baa7-dc23081dd0ba
+- **Hexinton Mod Home:** https://www.hexinton.com
 - **Discord Support & Mod Requests:** https://discord.gg/fpJQhEbtHB
 - **Supported Game:** [Baldur's Gate 3 on Steam (AppID 1086940)](https://store.steampowered.com/app/1086940/Baldurs_Gate_3/)
 
@@ -61,7 +62,7 @@ Includes **Smart Dice** (auto Nat 20 on dialogue and skill checks without breaki
 3. Launch *Baldur's Gate 3* (DirectX 11 or Vulkan) and load into your save before using Gold, XP, Item Spawner, or Romance/Passive panels.
 
 ### Option 2 — Hexinton Mod Desktop App
-1. Download **[Hexinton Mod](https://www.hexinton.com)** for automatic Patch 8+ updates and access to all supported PC games.
+1. Download the **[Baldur's Gate 3 Trainer on Hexinton Mod](https://hexinton.com/mods/b6d3c39e-efb2-4071-baa7-dc23081dd0ba)** for automatic Patch 8+ updates and access to all supported PC games.
 
 ---
 
